@@ -1,4 +1,5 @@
 import { unquotedNameAt } from './documentation-placeholder.js';
+import { isOrdinaryValue } from './ordinary-text.js';
 
 // Compatibility policy from 4355efbfe. Unknown text keeps the legacy
 // endpoints and exemptions; the shared engine handles scanning and overlaps.
@@ -354,6 +355,7 @@ export function legacyRules(catalog, overlayById, knownRules, gaps, nameType) {
           !unquotedNameAt(match.input, end - v.length, end) &&
           !PLACEHOLDER.test(core) &&
           !/^(?:password|passwd|pwd|pass)$/iu.test(core) &&
+          !isOrdinaryValue(core, 'password') &&
           !codeInValueSlot(core, 'password', { words: false })
         );
       },
@@ -380,6 +382,7 @@ export function legacyRules(catalog, overlayById, knownRules, gaps, nameType) {
         !NON_SECRET_NAME.test(match[1]) &&
         !/^\d{1,7}$/.test(value) &&
         !/^https?:\/\/[^@]*$/.test(value) &&
+        !isOrdinaryValue(value, match[1]) &&
         (match[4] === undefined
           ? !quotedNotSecret(value, match[1]) && !ternaryBranch(match)
           : !unquotedNameAt(

@@ -75,3 +75,7 @@ Owner approval, 2026-11-09: 1.1.2 is the guard-fix patch (PR #1969), not yet rel
 ## Dated release-target amendment, 2026-12-23
 
 Owner ruling, 2026-12-22: 1.1.3 is the typed-command patch (PRs #4133, #4138 and #4144). Following the 2026-10-09 and 2026-11-09 precedents, phase 44 and task 44.9 (112 false stops, 8 missed protections and 16 notice gaps), strict mode and the destination dialog move to 1.1.4. 1.1.0 to 1.1.3 ship the unchanged 1.0 destination analyzer; the 136 deferrals move to 1.1.4 through dated V113 amendments with history kept. This supersedes the 1.1.3 destination release target; all other gates remain unchanged.
+
+## Second dated release-target amendment, 2026-12-23
+
+Owner ruling, 2026-12-23: 1.1.4 is the ordinary-text patch (PRs #4161 and #4163). Following the 2026-10-09, 2026-11-09 and 2026-12-22 precedents, phase 44 and task 44.9 (112 false stops, 8 missed protections and 16 notice gaps), strict mode and the destination dialog move to 1.1.5. 1.1.0 to 1.1.4 ship the unchanged 1.0 destination analyzer; the 136 deferrals move to 1.1.5 through dated V114 amendments with history kept. This supersedes the 1.1.4 destination release target; all other gates remain unchanged.

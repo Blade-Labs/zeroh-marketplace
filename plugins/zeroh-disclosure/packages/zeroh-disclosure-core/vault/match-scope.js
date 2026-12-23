@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { isOrdinaryText } from './ordinary-text.js';
+
 // Registration must stay usable without loading the detector (the hook loader
 // can read configuration even when a detector install is broken). Detection
 // sources choose a conservative scope; known and reported values match bare.
@@ -16,6 +18,7 @@ export function defaultMatchScope({ type, value, source }) {
     value.replace(/[?!.,]$/u, '').length <= 24
   )
     return 'in-context';
+  if (isOrdinaryText({ type, value, source })) return 'in-context';
   if (source === 'detected') {
     if (['QATAR_ID', 'ACCOUNT_NUMBER'].includes(type)) return 'in-context';
     if (type === 'PHONE_NUMBER' && !value.trim().startsWith('+'))

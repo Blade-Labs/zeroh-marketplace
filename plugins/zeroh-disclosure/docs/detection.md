@@ -37,8 +37,12 @@ matching of your own values is the plugin's (`packages/shell-analysis/secrets.js
   it, which the detector can't know, and a masked reference is put back where it is used. In a Bash or PowerShell command, a value that is only
   variable references is not stopped as a raw secret; the command runs with a notice when it sends
   something somewhere (`uncertain block` stops it), because ZeroH can't see what the variable holds.
-  A plain word found this way (`password=<word>`) is masked where the name is beside it, and not
-  matched anywhere else. These rules mask what the model reads; they do not rewrite what the
+  A divider line (a row of dashes or stars) is not a value, and neither is a path of plain lower-case
+  words (`docs/roadmap/lib/`) after a name other than a password. A plain word found this way
+  (`password=<word>`) is masked where the name is beside it, and not matched anywhere else. The same
+  holds for a path of words or a phrase of ordinary words after a name other than a password, also
+  when an earlier version stored it; its token still works. Values from your .env and values you
+  report are always matched everywhere. These rules mask what the model reads; they do not rewrite what the
   model writes, which can only hold tokens.
 - **Your own values**: every value in your project's `.env` and `.env.*` files (not
   `.env.example`, `.sample`, `.template`, `.dist` or `.defaults`), secret-named environment
@@ -100,6 +104,7 @@ The national IDs cover 21 countries. `ZEROH_MASK_PII=off` disables personal-data
   line (a label, or a key such as `"ssn":` or `QATAR_ID=`), or, in a CSV or TSV table, in the
   header of the number's column. A 9- to 13-digit number on its own is more often an order number,
   a timestamp or a constant.
+- **Card numbers** that Stripe publishes for testing are text and are not masked.
 - **Phone numbers** with a country code (`+974 5512 3456`) are found everywhere. A number without
   one (`020 7946 0958`) is found only in what you type, only when written with spaces, hyphens or
   parentheses, and only with a region: `ZEROH_PHONE_REGION` (for example `GB`, or `none`), else the

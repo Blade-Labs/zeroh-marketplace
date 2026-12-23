@@ -26,6 +26,7 @@ import { textIndex } from '../text-index.js';
 import { findCryptoAddresses } from './crypto.js';
 import { findIpAddresses } from './ip.js';
 import { findIds, ID_RULES } from './national-ids.js';
+import { isPublishedTestCard } from './test-cards.js';
 
 const require = createRequire(import.meta.url);
 function validator(name) {
@@ -321,7 +322,7 @@ export const PII_RULES = [
     find: (text) => {
       const out = [];
       for (const m of text.matchAll(CARD_CANDIDATE))
-        if (isCreditCard(m[0]))
+        if (isCreditCard(m[0]) && !isPublishedTestCard(m[0]))
           out.push({ start: m.index, end: m.index + m[0].length });
       return out;
     },

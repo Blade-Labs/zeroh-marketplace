@@ -603,7 +603,7 @@ test('benchmark hooks run interleaved ABAB with twenty cold samples in each leg'
   );
 });
 
-test('the 1.1.1 to 1.1.3 patches keep exactly the 1.0 baseline; 1.1.4 requires the new analyzer', () => {
+test('the 1.1.1 to 1.1.4 patches keep exactly the 1.0 baseline; 1.1.5 requires the new analyzer', () => {
   const fixtureEvidence = () => {
     const evidence = passingEvidence();
     // Release validation uses synthetic evidence; a public staged tree has no Git history.
@@ -613,7 +613,7 @@ test('the 1.1.1 to 1.1.3 patches keep exactly the 1.0 baseline; 1.1.4 requires t
     for (const leg of evidence.differential.legs) leg.commitSha = sourceCommit;
     return evidence;
   };
-  for (const releaseVersion of ['1.1.0', '1.1.1', '1.1.2', '1.1.3']) {
+  for (const releaseVersion of ['1.1.0', '1.1.1', '1.1.2', '1.1.3', '1.1.4']) {
     const evidence = fixtureEvidence();
     evidence.releaseVersion = releaseVersion;
     assert.deepEqual(validateDestinationRelease(evidence), []);
@@ -629,39 +629,39 @@ test('the 1.1.1 to 1.1.3 patches keep exactly the 1.0 baseline; 1.1.4 requires t
     );
   }
   const engine = fixtureEvidence();
-  engine.releaseVersion = '1.1.4';
+  engine.releaseVersion = '1.1.5';
   const errors = validateDestinationRelease(engine);
   assert.ok(errors.some((error) => error.includes('false stop outside')));
   assert.ok(errors.some((error) => error.includes('lacks passing evidence')));
 });
 
-test('every current destination target is backed by the dated V113 owner amendment', () => {
+test('every current destination target is backed by the dated V114 owner amendment', () => {
   const evidence = readDestinationEvidence(path.join(PLUGIN, DESTINATIONS));
   for (const current of evidence.deferrals) {
-    assert.equal(current.nextRelease, '1.1.4');
+    assert.equal(current.nextRelease, '1.1.5');
     const previous = evidence.previousDeferrals.find(
       (entry) => entry.id === current.id,
     );
-    const v113 = evidence.updates.find(
+    const v114 = evidence.updates.find(
       (update) =>
         update.id === current.id &&
         update.explicit === true &&
         update.date === '2026-12-23' &&
-        update.rulingReference.startsWith('owner ruling 2026-12-22') &&
+        update.rulingReference.startsWith('owner ruling 2026-12-23') &&
         update.beforeHash === evidenceHash(previous) &&
         update.afterHash === evidenceHash(current),
     );
-    assert.ok(v113, current.id);
-    // The V113 amendment supersedes, and keeps, the dated V112 owner amendment.
+    assert.ok(v114, current.id);
+    // The V114 amendment supersedes, and keeps, the dated V113 owner amendment.
     assert.ok(
       evidence.updates.some(
         (update) =>
           update.id === current.id &&
           update.explicit === true &&
-          update.date === '2026-11-10' &&
-          update.rulingReference.startsWith('owner ruling 2026-11-09') &&
+          update.date === '2026-12-23' &&
+          update.rulingReference.startsWith('owner ruling 2026-12-22') &&
           update.beforeHash === evidenceHash(previous) &&
-          update.afterHash === v113.supersedesAfterHash,
+          update.afterHash === v114.supersedesAfterHash,
       ),
       current.id,
     );

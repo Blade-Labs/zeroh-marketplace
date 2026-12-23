@@ -15,7 +15,7 @@ masking and the hooks) in `lib/`.
   of ZeroH Disclosure is AGPL-3.0-only. The vendored upstream code under
   [vendor/](vendor) keeps its own licences.
 - **Version:** @bladelabs/sensitive-data-detectors 0.1.0, from monorepo commit
-  `8bf53410e6b19633cd19f2d9629b457d3355f940`. [SOURCE.json](SOURCE.json) records the SHA-256 of
+  `143438c45be02ccb3cc265c400574ced4771c4be`. [SOURCE.json](SOURCE.json) records the SHA-256 of
   every file in this copy.
 - **Upstream credits** ([NOTICE](NOTICE)): gitleaks (MIT), validator.js (MIT),
   libphonenumber-js (MIT, with Google libphonenumber metadata under

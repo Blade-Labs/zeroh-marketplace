@@ -51,7 +51,7 @@ function evidence(cases) {
       classification: 'correct',
     });
   return {
-    releaseVersion: '1.1.4',
+    releaseVersion: '1.1.5',
     sourceCommit: 'c'.repeat(40),
     differential: {
       schemaVersion: 1,

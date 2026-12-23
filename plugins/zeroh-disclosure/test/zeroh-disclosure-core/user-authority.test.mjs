@@ -44,6 +44,7 @@ import {
   parseSlashPrompt,
   processAncestry,
   requireUserAuthority,
+  slashFor,
   slashToCli,
 } from '../../packages/zeroh-disclosure-core/user-authority.js';
 import { typedManagementArgv } from '../../lib/hook-steps/pre-skill-shell-command/typed-command.js';
@@ -1103,4 +1104,15 @@ test('a failure in the management path never stops an ordinary prompt', () => {
   assert.notEqual(ordinary.json?.decision, 'block');
   const { command } = typeCommand('/zeroh-disclosure:proxy off', { project });
   assert.doesNotMatch(command.json?.stopReason ?? '', /✓ Done/u);
+});
+
+test('a message names uninstall as the user types it, without the --yes the block adds', () => {
+  assert.equal(
+    slashFor(['uninstall', '--yes', '--yes', '--delete-receipts']),
+    '/zeroh-disclosure:uninstall --delete-receipts',
+  );
+  assert.equal(
+    slashFor(['vault', 'clear', '--yes']),
+    '/zeroh-disclosure:settings vault clear --yes',
+  );
 });

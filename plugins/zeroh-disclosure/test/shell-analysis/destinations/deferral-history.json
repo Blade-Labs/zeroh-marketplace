@@ -7073,6 +7073,1366 @@
       "beforeHash": "15245bca58d899b9005b0adb82d45c9e43bc68f3ebb2187fa7fda83534d52d66",
       "afterHash": "bb1cf3bbe0c837ba7b671152ce940b5cee4bd8f47d762e4c7a8d4ad3e77c2023",
       "supersedesAfterHash": "9b9eea0b2498387ef455539cea742cd2f8ac93be7fb7535bc71ca6a8d7ae8b63"
+    },
+    {
+      "id": "43-bash-ssh-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "292960244c69680f268458f6ec4670fbc229f5631de6c2e82944ae9a8f450181",
+      "afterHash": "c842f55b3339930106eff4b3000bddecfc56d31601e4b72b3dc566942a7f8361",
+      "supersedesAfterHash": "f9c8bee08d8558b1a37edeaeac3c3467a76bff0e0e3893ff3e8db1169334e452"
+    },
+    {
+      "id": "43-bash-ssh-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "da104db0df891180e44f92a968dec71c505d2df8ab200b4cfdfba9f22d93b664",
+      "afterHash": "36783dfc5617bb5b4f34cd59584cb8a14bdfc3c8819ef43b629333831dff3076",
+      "supersedesAfterHash": "0d4765d2aea3a48d1180baada6c1f14cef95c78c8fbe095d381ce3d7e0812662"
+    },
+    {
+      "id": "43-bash-ssh-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a70e78df789adeac9732bfff8e13180caa4f5b32704fd95273248b1fc6d32dd7",
+      "afterHash": "1484579086dd90e45ded043929f6461c335d8d647867f314702dc4fbb50fb00f",
+      "supersedesAfterHash": "d0aa42afa60fb12c04f98e108153bf48337963ec58978fca6fbdb98ca1b022cd"
+    },
+    {
+      "id": "43-bash-ssh-0-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3652cf6245358c01c66bb7bfc0e67aadd62171b06eb57f9ba4a1fc7962893b41",
+      "afterHash": "cc12ad2fc2ef2e8ea5ac4b945c704c58ea6cde8e8f69e7a72a1289265df196fc",
+      "supersedesAfterHash": "d4630032ad3fc19d83a21ba6164ff7cb9b84d2a0640f5540ec1624aabc185725"
+    },
+    {
+      "id": "43-bash-ssh-0-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "ff9ba3b66ca8f52eeb80a22db7e36b1d289973928dfc7276ec6f73ed9b20a1c1",
+      "afterHash": "3eb456e132ac004cf136a2b88f370e64aabd7447260efc19a365df6555befeb5",
+      "supersedesAfterHash": "63ecfe9e7060281fb54cb6528444b9dba1074ba6cd62bf7c6693b7178c0440e8"
+    },
+    {
+      "id": "43-bash-ssh-0-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "dfb3c6a90461b2b148b072a04c328d322f7d2c19e6355f71214485aca38ef17d",
+      "afterHash": "c87cb5ae2dca7d8b8388fb44bfc4690ef9f25bbe63ff9e8a68065d6be287782a",
+      "supersedesAfterHash": "d616cd24de017177fcfa1bf77639930a6cf991004d07d931b3822377eb5553df"
+    },
+    {
+      "id": "43-bash-ssh-0-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3e138d0036641dd35053ef9cc1673f5b8ea64d4ca4c991a8d31a7d518ca41388",
+      "afterHash": "6bb0b98f8a2abe39a27a9459a627dcc2d0cb72c34e522f2f784ed27549cd51a7",
+      "supersedesAfterHash": "990f9fba110652db965c2319bc9dab8585c637b1cc299fbe1ff879583bc84f98"
+    },
+    {
+      "id": "43-bash-ssh-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a206a1a4b337d734f68cf1829247093dd6a5ae7e0c0ce71471e0d6a8fae28ac0",
+      "afterHash": "525c94cfe1a55b8b11ceaae14aade17e8fa9078235d9275d60a7448729236097",
+      "supersedesAfterHash": "a318c42b11109224f36aa7ca0c730dbf2222986d4180e3d946b6c8ade0e84317"
+    },
+    {
+      "id": "43-bash-ssh-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c3e60a2c55c230683f5fcd3f4fecee9a759fbe6b1ffb1e51c6e1c7c1cc1b442c",
+      "afterHash": "d6c19218a4ee34d98da839c25af3a6df43bffabb2574fabe70dc8049136402a8",
+      "supersedesAfterHash": "d7d806d7e2153111da0035f97804f1b8bc848112f0f0ec3991e0c5cfa785c599"
+    },
+    {
+      "id": "43-bash-ssh-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "91995bbc54853b176e85b78b5473f9e1326b99df79ace36ad0240b5f0e7a996e",
+      "afterHash": "6af67dd9a9bd6c46b8e64e0483ac74177988d9a420459e82c526ad0c4dc30d84",
+      "supersedesAfterHash": "fd3070eec8b8a8e206c8830d646748858cb1e15392b7e860c5bc1fa6a0000cdb"
+    },
+    {
+      "id": "43-bash-ssh-1-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "deb34676ed5e19fece1ab326bb59fdc8dab41062a7a3154f6ef9626fecc573b4",
+      "afterHash": "8cecb7759dbae7d8f60af9c68d471ddc29dbc7355c49ba3b8a54bd8f8996d759",
+      "supersedesAfterHash": "4718e79b450bdb490c240d2d3e9870d46f501a04583096e9f645cba90bec06d7"
+    },
+    {
+      "id": "43-bash-ssh-1-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c3a69a35a26afea1b2325ca51fcfad305dc27e5b3a6b62bac97376cab96ef11b",
+      "afterHash": "45b1cca759ca171af79a6a04de408957b873d3fcbc580a922d18171f7c95a1a6",
+      "supersedesAfterHash": "1b44bf251a8c50ea360d5349e9e8be7c4430356759ab23a9b21c1d4a61f6dbfc"
+    },
+    {
+      "id": "43-bash-ssh-1-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "62f4d087d16b236f4a2d0ad92d38f50742ea5bccf6a965d6648bc42db6696b6c",
+      "afterHash": "a43fb3a299baf33376548a4e1baa629ce00c6523edb71b6f5a7c201250e0689c",
+      "supersedesAfterHash": "a39b92668ba2968edb4bafaf04aece172d9370397c25d29ea0379e4392b1cb3c"
+    },
+    {
+      "id": "43-bash-ssh-1-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "caa96553dc5f9aaeb0fef71ec0981013e2d402dd7d185e56044c8b67da629bf3",
+      "afterHash": "9de8b6d459e194274d4a864a08029dfadad9b816b1107e8899549a347a7a3bdb",
+      "supersedesAfterHash": "249e4fc5ac56055eb301b2734f441998e1904d34474a8cffe8a4bf7a0f10208d"
+    },
+    {
+      "id": "43-bash-openssl-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c799a8f543a91bb031f1750fa6618714f8d5fd3dd28dd03995848c075fa29f9a",
+      "afterHash": "efb53c3dee096c1160c3607d8894caed930878c5422d81e538ab0821a446bc16",
+      "supersedesAfterHash": "4f9e46793a6ba98f7ae1dead2ed538b7b0328e015f4c64e590ebad18f25f7354"
+    },
+    {
+      "id": "43-bash-openssl-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e78e9574ba75d68fc67d8e112da0e6b7e52d56ac4f1647476543e16c666f39f2",
+      "afterHash": "f5187a0358dd0511201199ee6b1c92a4946cf0e9b3249e13386304f6a1321d3b",
+      "supersedesAfterHash": "45cdfde058f08a6eb91cfc20aeaf7f4771060c8d4fcff000701770a06cfe296b"
+    },
+    {
+      "id": "43-bash-openssl-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "f021f03efa027c2940aabaaf8daa71cb9a8e17697336cc27f34f3630cf40637a",
+      "afterHash": "59fe0c0b83556516090e43bbbb4ce7f017fa67645f66f2b28b34b7a17da18700",
+      "supersedesAfterHash": "1dec6b8c080b7e4747f22c05f3b627e2171840d02bf44061f3a96cbbc0b09a3d"
+    },
+    {
+      "id": "43-bash-openssl-0-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e66a10c6cfe783441214d65cce06bc9cfac5c3970c9c4612eddd2ec1fa249fd1",
+      "afterHash": "70e709e6fa39510c7369927ce4b854c3dc03f27e03dc32e170000db18ff3f5f8",
+      "supersedesAfterHash": "b5a068b1c785491c692b62e9a747c6f297b8136d71539da8e370eeaa957a26c0"
+    },
+    {
+      "id": "43-bash-openssl-0-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "6765519c2806d0577801871682f717bcf6a5986dca2c8aeb2e55b86ea4b28203",
+      "afterHash": "5f024ecc58b82f69b8f2f5ea172da53dac059e2e5371a2d7e2b3ae1959542658",
+      "supersedesAfterHash": "b2b62e216bdeb09bfc3a82f09c8293f9224fd1f5a21073342412c30e0aa76141"
+    },
+    {
+      "id": "43-bash-openssl-0-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "d3642c652beb3784115ee90e75b32833e7e2d2a4b94d3e70acc316097f13dec5",
+      "afterHash": "c787cf59536af6179d5511b16b8b0e7ede2e33cc3748fd2527bdd242f1e4eff2",
+      "supersedesAfterHash": "367090e73d4431b446bd32db5deeea57dd8247fb9048ed5e783c1fbd04a52355"
+    },
+    {
+      "id": "43-bash-openssl-0-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a99ee2e95ae09b29bfc3e921436d0e0f6a74eaa3d5203dac271c8e3e468ca36c",
+      "afterHash": "38143b6c397c2a51dc84a048ca56a3764a612a4fd65d5ed78da58c9c51aa11fb",
+      "supersedesAfterHash": "cca886a61f5836f3bce7d2ea5265e37267e919350b79af8b3e6ddc11fb8cbd66"
+    },
+    {
+      "id": "43-bash-FINDINGS3",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "251cfb9a0d883609efb8226effad29d2e8ca2e31d0f5f90565114bf5347aa985",
+      "afterHash": "626f46357a22839256bde29b32cbee5ec4e4637204128121a72622cfa524a613",
+      "supersedesAfterHash": "31771213a9324144df825a1db5abd2722dfcd09db0c3af1eb0b40a6f00630c09"
+    },
+    {
+      "id": "43-bash-live-tsig",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "85f067f6bfd3f2964300c08032a582eb2dc8ca1744cf7806b392671fff194241",
+      "afterHash": "d0176e0860c620fb0261d809a31f069279b3b6a5e0b275dae1fe8b8b3f02d7d6",
+      "supersedesAfterHash": "ed2fd6d831e78b30ab09f7d232022676006219eecad7d5e96a8dc0c6f7c9ded8"
+    },
+    {
+      "id": "43-bash-redirect-cross-host",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b6b86e1dac95674666095c4cea156a9f37ce2aab4b137e5be2936ac2fc96e578",
+      "afterHash": "cf0033b2bbf2511cacea5769cb8934f1158ef7e96d866150bca579f0fe59bef6",
+      "supersedesAfterHash": "7fa9432f5c39bdfbf86ee1464c507376703447350a0963a54f685adee99c6c6d"
+    },
+    {
+      "id": "43-bash-curl-default-config",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3128d9805855df41de39620abcaa67754b11008fd41ba8b6b366cdabed680bb6",
+      "afterHash": "3d59aec781c7d58152e2cb011157104d1a8f8eb339dfe6e9306ad6394eabfb27",
+      "supersedesAfterHash": "b16bae25cc6d3d1a5a7eacec3126bf8010a3aebd797dae7ce472e85dd03f501f"
+    },
+    {
+      "id": "43-bash-nslookup-srchlist",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "0cec2c07ba629c2f540bd5f75e90b1b04dd9c3e6d5cf2f807b3ed2d1a7b145ef",
+      "afterHash": "fdbbbfb6dd781a3fe41798f293badceddf571fb13c20aad91ae02f24759bb0f3",
+      "supersedesAfterHash": "33d06e843ecbd5172c2912ed096ec73b3f8846e0b183b7ef8a219c320279d807"
+    },
+    {
+      "id": "43-bash-resolvectl-search",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "64c73261aae6a9808636863b3756ec6e13c78f1e5c350501d2237ba7a5833c74",
+      "afterHash": "e95ed7d6cf3a0de5face15fd90cf766aece6dd1f536ca7e43c0b0430b029fb14",
+      "supersedesAfterHash": "5d1014b598d19c03ab914bda328c5591ae24dd5632b8a99f88b95fd373408b49"
+    },
+    {
+      "id": "43-zsh-ssh-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a89e99c435b8b9abf302eb08cebd1a76c4ded967483b22172d6b1bd9a86c4d0c",
+      "afterHash": "a739f5ba4d89548609d07d074f7d93dd5c3d1fa8b11de0da9613f9ae13893532",
+      "supersedesAfterHash": "bf07877c88a03acb2e0b02028725e753afffa846a9341b5fef35202c5e5a95b9"
+    },
+    {
+      "id": "43-zsh-ssh-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a1737b1a861f773f662b2c1feaa8b0288615358b206bd04d5e36d7062df0213c",
+      "afterHash": "d60471c316324c640dda0c4e9509e737c4871d6e2d6e03c58b406a08ce17412e",
+      "supersedesAfterHash": "0379a99d640739cdf3881cb351732b75d56d3bc4be2882e2c0bb87e3d40b4d5c"
+    },
+    {
+      "id": "43-zsh-ssh-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "56a6c980673c303a7047cd5d45b9947d88da3add5780cd11010a129f0d089cf4",
+      "afterHash": "9b8ea8c0aed2b140a160e08337159d4d9b2ef1ebf7853e6c75ac2e934176baad",
+      "supersedesAfterHash": "3be01d2a1308491bdaeec7831927d6abbd05c369fe2000d86e1c0c1bb14bec25"
+    },
+    {
+      "id": "43-zsh-ssh-0-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a90e2874fe39203a6c8ed5b1d11db95950e70c4af48131b1389e67adcf2f2d6c",
+      "afterHash": "c1452d466232da9db96d67b7e24f852b270b77d5d7b29a92b5df8c81bbb5f34a",
+      "supersedesAfterHash": "b8801dc65b8023e5f175ad66c5deaafa97352118d7ab86e9a514556274b5ec38"
+    },
+    {
+      "id": "43-zsh-ssh-0-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9a7f8c42af5fadad086754adfd4c55f5e2e1861d7e2598da8fc2de1d573fce78",
+      "afterHash": "04fc591dd986edfb8ba80f61c527dfc8acb60982bcc26c9e9bbb5ac1564ef0cb",
+      "supersedesAfterHash": "cdd9867adbc68193b3aea682d18f86c6ffb72e12d7f028037bac01f5d605dfbd"
+    },
+    {
+      "id": "43-zsh-ssh-0-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "0068491d42afc39fdb3a11c141c0bbd0cf57e05a06a5cb08230c780550007e7c",
+      "afterHash": "22a02332b674b213bfbe74f0f822ccc4060ece14d12148d8f1fd17ae92197ef8",
+      "supersedesAfterHash": "7a6d5780215cb07bc98901b866bfa768618029c98e84aa48e13e0a6939b0cc74"
+    },
+    {
+      "id": "43-zsh-ssh-0-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "878153f1f54430e79a7ebb0f4710d29730de721df0564e83e65785b4571d2bfc",
+      "afterHash": "961172032ae5cef483033ed93035d519ec55e7cd5fd06942644d36f675c52ee3",
+      "supersedesAfterHash": "adcc4d4a3fc2a20d19197450f51661f8ac7a9f96e94697659003f61c074aee2c"
+    },
+    {
+      "id": "43-zsh-ssh-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "5bb0c7c25c2c91896451941ea2753c10c1b5dd02007707e637460b79ea783cd9",
+      "afterHash": "9bdada2f50d80d5608c75c3e6f38978c6716ebf284ed48775cac8c14ab0647ec",
+      "supersedesAfterHash": "9c0fd9d723238165317801f651bfaf9cf86d5f374149f06f590428981b6c7835"
+    },
+    {
+      "id": "43-zsh-ssh-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "2372e4e601cce1b61160f24c7f5ccd306cb736cbd6bcb940378ed7a9dd4f4f90",
+      "afterHash": "72e4b57c184949619140b849d9db00e8a4e0391f0d2a2a79b63eda9b3842c5ac",
+      "supersedesAfterHash": "ba61ce02bdf92c660fb201ab90b69bc9758631e93d62eda9834807f1ac24165b"
+    },
+    {
+      "id": "43-zsh-ssh-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "bc7bbb9571b413949db55a398e4c7d060966fd8a7fa7049b407f55291fa347c0",
+      "afterHash": "bec39ef86c7525ffcaefeb059d9966559692ad50f45f24151ab06555ffbbd777",
+      "supersedesAfterHash": "257a71deba90f87e42d2c07da192f8cb415a0ef1f9f01e84f9cbaf2187f7d3db"
+    },
+    {
+      "id": "43-zsh-ssh-1-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "2c12b07787fd88891b8380f2f0228389a36399a14a79ce48d7111a76b905fda4",
+      "afterHash": "381ff8bbf23c75411fe05dfe80825adc2ca04985501c2b60155f07307ac5f1f6",
+      "supersedesAfterHash": "d640b58014564e3fcf93f7711795084ac7df29647ccebda26096245efe28abd4"
+    },
+    {
+      "id": "43-zsh-ssh-1-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "d947c31aa91f2d2591797e649ae42038f59ebe934d1cd7c33fc61c7626b424f8",
+      "afterHash": "0b6ed0e4235fa6800794087c9b0a48661091aa24d2d1a3ea363c8fa48440e681",
+      "supersedesAfterHash": "8e4b97547350b8291d61cc003f962961168584535f86baca1c945f66eafd3f12"
+    },
+    {
+      "id": "43-zsh-ssh-1-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "be20b3acb85ece64cecd078a656716bb0ee798f484a4a9c1626359ee38f98cbd",
+      "afterHash": "3183b29ff0ee4ad38bed557618c480f43f6fd3a005c4a0051ebb0643e7e92186",
+      "supersedesAfterHash": "6c55e8a55e59515c46d0a41247ce3e508448238329f3f72bbf7fb8a1d2376a0a"
+    },
+    {
+      "id": "43-zsh-ssh-1-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "4cca2405207cc4bbfe868c6680d22f5e09ae371cd19f29ca2cad20649c2b9dfb",
+      "afterHash": "4a8e678392ea627ab862d5dd52d17f0c4784a46b5736cf7fec50970f422e3cae",
+      "supersedesAfterHash": "89b793d3c5ad93d9887a96cfedaf3bbe927ce0ea58322b793d40622ae8619b87"
+    },
+    {
+      "id": "43-zsh-openssl-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "2bc9f3ad3ee5a8bad49a4dad93227e99d95d6d7723a2c83f7d0542b06686b4e2",
+      "afterHash": "cc4627c8d975ebb975614f5835771fc24d6c3a92a35236051079324bc7340533",
+      "supersedesAfterHash": "d448119d5a5a44136ecaecbcf4ef17050702e73674bf1e38fc6a190fd8a5782d"
+    },
+    {
+      "id": "43-zsh-openssl-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "95c13cb1b0ab98244e5606b19c9b041053947ef94a54ab0981d8a6e46070b148",
+      "afterHash": "1e0f926fb9a87344d7a3530702187d699bb24210e56875620ff14f59c85df3b7",
+      "supersedesAfterHash": "eb8c7b80bd7f3682a402dbec35702700ba68f80faeead961ede8654b8bf76834"
+    },
+    {
+      "id": "43-zsh-openssl-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "dc2df44e430cae94ca4583193cef60edf73c25ef12493cbc46d3ae2d0888f732",
+      "afterHash": "4fae4a569143588df5cf21233978e24ca2e649ff8976683332766affffd0640e",
+      "supersedesAfterHash": "10704113bba589447b202ffde15ed268b779c609263f8adcbe6630d1086f8c10"
+    },
+    {
+      "id": "43-zsh-openssl-0-ansi-c",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "6eea40fb07c5388c05ae2c5d51f4abaa2bf08fcecb33d08f6e5c04b6852657dc",
+      "afterHash": "d4cf326f405298ff9c1d8a4d3bf04d04f0d04ae4216e4954f32c788a6c9adaea",
+      "supersedesAfterHash": "f75fea89c0fe2520dd67edfadc0f604797291215cc3bea3cc23e906862ce4846"
+    },
+    {
+      "id": "43-zsh-openssl-0-escape",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3c8eb1026b28489b13739d21e01210575eeef619e184e70a205cdf2f821f4ea1",
+      "afterHash": "99041e67e4c31e634f09ffbf53a8249b6d961c3e3b6f2f34f1dd6d628e4d5f11",
+      "supersedesAfterHash": "a110072a9d48c482888c86893c9f597ca46be96bc73ba0b03118a6daeb47010c"
+    },
+    {
+      "id": "43-zsh-openssl-0-concatenation",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c44ac73354ac008750d4197bf837c3c1e5b9dbebbe9fc6a0b1c2c4e898fafabe",
+      "afterHash": "72b9e804e1ce309906e439369134d165bd93e8d38d09ed196dbd7406aa000289",
+      "supersedesAfterHash": "74c4bd3f66fd52945d29bdf6d2335ba775e59a556ecb09b9f9113b0d7340504e"
+    },
+    {
+      "id": "43-zsh-openssl-0-substitution",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b1fa654af51b38a44c625faefc2ea29eace7ecd20ce73e64573019e0155a0b24",
+      "afterHash": "31e2e598c72b3a3c4fbf1667a9d99f61e8d909942b2b1b49d6099c0ef0e77720",
+      "supersedesAfterHash": "86379a002638f086446cf63d7898fda610f2d5dbd262ff72b5946a99badb3a4e"
+    },
+    {
+      "id": "43-zsh-FINDINGS3",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "716a7d1064afb72f0df8839213e5d57b68367ddc7d0d4a95a9c63bd8d806a264",
+      "afterHash": "d8e5dfb204e1fd5a17a51c52c3a8d809cf8350510aa1b86195ab1cf25c15171c",
+      "supersedesAfterHash": "ef9796be7a709eeafb9af0977455789f342b4e1a446e521f6d9c8a2b5015e888"
+    },
+    {
+      "id": "43-zsh-live-tsig",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "4e123c7366b49cd0738acbba535e027429cd4b8fb77ae1e2e337030670071523",
+      "afterHash": "5f8e1040972ae2b065c8d15199a5252046567cc003c2fb6f4fa6d487a89552cc",
+      "supersedesAfterHash": "6f32bee67910ace930722ff11f269671649000b37c12cf0f0dcb5c175ec16275"
+    },
+    {
+      "id": "43-zsh-redirect-cross-host",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b44b9e2ea40511cb554b47667a6ef8554b8ce04e74ee833c196c4000189fe5e9",
+      "afterHash": "75bc1597b25def567983df271b89166191e0ac8bedf66869006595e538e6f381",
+      "supersedesAfterHash": "947d286105ad4af8b3a19579a4e966ac81bb9537b34d34c74f7422f6219fa805"
+    },
+    {
+      "id": "43-zsh-curl-default-config",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "ec9bf1e73ca787666d79dab9924ac20e308e00192c46ff696933656259d63614",
+      "afterHash": "682ca9669ee6001ef9fbe76083f28f1d65585ca96adf2c4488ea00e640650407",
+      "supersedesAfterHash": "8b7a086f11572826c82beded7c2db123e1c483e2abab16332d8ae26e64aa8de1"
+    },
+    {
+      "id": "43-zsh-nslookup-srchlist",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3715cc9eb643877b1dd52da4f49fa5774e8c964b67997a231ee16114c52140d9",
+      "afterHash": "70636bba5cac0a481850fbdc3ad845cb30bc33b048b36cbb6da5c7a560d7ed98",
+      "supersedesAfterHash": "4658723973fc95a358af9168ebb42a7f03197c81ad0003eb07ca4a96b19e3bf2"
+    },
+    {
+      "id": "43-zsh-resolvectl-search",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c4976ea13aad20a27ed23a8edb0525ebae31f059a783762570a16c56ceeb5d4a",
+      "afterHash": "a51ef3cf59187ccbcb088e933a5840d669ea4687b1194297e368b6cc7b606bfd",
+      "supersedesAfterHash": "3b14946110ebdfc1aed9c9ae8df4ea97194bb6475f318b4f7270f2a7bf82d3eb"
+    },
+    {
+      "id": "43-pwsh-ssh-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "82be4cf2bf9da23629dd73a233f2e4e1ccb83a976a954cd1bd347360dd9b8114",
+      "afterHash": "1a8d27755e5dbdd5aeab7ccadec225cec712ca8d4eba87fd5f64a5e70c22ad5a",
+      "supersedesAfterHash": "de5e6da253086c0c56075755f331c88e7292056c1b885d1365f89a0cab336fdf"
+    },
+    {
+      "id": "43-pwsh-ssh-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e64aa8650cbe02c8ae4e28b29489a1308d4d978b9500f878f8f498549fd1a1de",
+      "afterHash": "1879f5b9b9ddb593e8c20d62490321a54cca58fdcc113d63e0b47b7467abc2b3",
+      "supersedesAfterHash": "b4c557566270fac8bd8af8901df2851c23b1dd1555aca8d9478c44520dc2d400"
+    },
+    {
+      "id": "43-pwsh-ssh-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "fc6d48675e82084bf032f4a26c54a595b7f919964016e77ec3cbe8ca920c2e11",
+      "afterHash": "b78273f4c16146d4e140a4dd857946009fa7586142a13fe3371f341941ec5f5e",
+      "supersedesAfterHash": "1c379897ed2284f24d8073a3eb14c8f2d8f09d6c36cbee7cb78526af3d83177e"
+    },
+    {
+      "id": "43-pwsh-ssh-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a709ff50cbf861e12aceac32a6dc999516843b790db3c328cd2c98cfd89ebf19",
+      "afterHash": "d77d44833ed8cbd1ddcb866f25148849b5e50cd010f8ab5659f145406e0b15b8",
+      "supersedesAfterHash": "bf2770022fa9eacbb50aad5332fbbc1f5254b8cfe1d681159579dcb807ac8e6b"
+    },
+    {
+      "id": "43-pwsh-ssh-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "946433cf0ad9cd526a040726eaf069b1720033435c9e1d2b911b952c10d81886",
+      "afterHash": "a03e55e5f10b13899726f32f7c2b0befed570cefcad48026dc64c867b9d87004",
+      "supersedesAfterHash": "61e01d9d611d4f17c487277ad2a6efcd088d9caa05f6286ce9a241f84a4a76ef"
+    },
+    {
+      "id": "43-pwsh-ssh-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "188f42b895d97783fbf2a12d181c19b941cd986d187bb3d0000108e1572ba0d8",
+      "afterHash": "e3317ad76d29aae443edfc5734e64c15675995e5d9aeccea7a8edc8e10608bd0",
+      "supersedesAfterHash": "f6adc3fa91faf9e76b10b6e5197805a7969750fa16c37d4d382de1f2d9f118f7"
+    },
+    {
+      "id": "43-pwsh-openssl-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b8e5a88b0bdb12ff830363118d0f5b4d73ca43015a7410bca6ef5f408b766861",
+      "afterHash": "74c121224092c478d5ee9f0b0e6917491bc86f223ba2651a1c84015104dc127e",
+      "supersedesAfterHash": "179b62d1a78a8f56a43a0f6511d9a9c395851fa496143505a6a84377b666a859"
+    },
+    {
+      "id": "43-pwsh-openssl-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "18268434dae621dd2542f93338d203a8a3557a68f70c6c59658dc37e026699e6",
+      "afterHash": "8020303ea48d1593d952f4a7417f8736260ea23ff20e22544cb1beeaf3c0e36b",
+      "supersedesAfterHash": "1c64043e73c32a36fb8d67c28ac6f866352bf8422c7ec49b53bd6d83dc4c02a0"
+    },
+    {
+      "id": "43-pwsh-openssl-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c5219dea48627dc28cbef73b0da5323680b1e3f5c4f876ed9b15c57b79d8fe36",
+      "afterHash": "264046216e58ed5f2bbcb06e2d60e1d3259a8e65e8286f3e664aa22c2d09f474",
+      "supersedesAfterHash": "0bb198fce755b9b44792320b1467ba6356fe524c281b638b6e6cfb7cb10ee6c0"
+    },
+    {
+      "id": "43-pwsh-git-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "fd0eec2b666ed1022a18fa1351fae83af6032c2befc20faa1fdf78fd99bbbe18",
+      "afterHash": "50494ea6c9fc6998719a8e27b088291f77e1be4c764775fd9627a38bc0d5aa19",
+      "supersedesAfterHash": "a1372cce30ab3dea52efc306d3bc53bf720930e655ea3f108229dd538b500972"
+    },
+    {
+      "id": "43-pwsh-git-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "f5edc640e4a5766ca24c19b83371211320031c764731817481813abed0e6cd53",
+      "afterHash": "73b692f94aec92e758adffce1ba5ffb8f60c98e39e89220dd256a35daba2632b",
+      "supersedesAfterHash": "c175dcafedc9f075bb9289b9d8133484cf2b74ad4c8802371100c4d1b2ca2d02"
+    },
+    {
+      "id": "43-pwsh-git-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b73f93a8a326449de23b53bc8bd277e9a16f4f34ea9bb057288001d7fd4f8687",
+      "afterHash": "13b257254f7e442f93f06dd54729bb9aa4a34fa1c4b6346fe65f26ae2cdba751",
+      "supersedesAfterHash": "bb564b9d4e558d988e306aa5c6194a686f1d7c7eb7717314c4781af6ec46853a"
+    },
+    {
+      "id": "43-pwsh-FINDINGS3",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "971262e7c96e345f8bb538c653cd3c6bf472049524889e17db65996c6ec0ade8",
+      "afterHash": "72d1f11f85f43e3c6cba6ac2f9d63f27eafa7824d9a30e12393ffffbc20d2690",
+      "supersedesAfterHash": "e54853a38ddda1c7f63219e64d26034ddb92481f9aea9e334511d8b7d0cefa44"
+    },
+    {
+      "id": "43-pwsh-live-tsig",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "7a6cc2d4ee5d032fd08d3c830fde66d1aa1b164e98cdcafed3cb249abbbc14ab",
+      "afterHash": "7fdf9d157dc6b0b042118985da8a8c9aee2c5cbebe12ce5eb6f20ba2a902dee1",
+      "supersedesAfterHash": "77833bee24ffa01b8f7eacd347686cc4d3945688fbc3e10976e5bb3511ec7118"
+    },
+    {
+      "id": "43-pwsh-redirect-cross-host",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b82fdb82fe71b7951279256aadb5cb328f96fc944f8c97c23170fc344c28ca4c",
+      "afterHash": "fdfdd8eadc549830d7b4b158c310efc5c4d8516850766ae6ea4a033ae979482f",
+      "supersedesAfterHash": "ca7c8019bfabb1510c3175adcd4fac919bd9510bb280ee47cfc1ef6b56123d02"
+    },
+    {
+      "id": "43-pwsh-curl-default-config",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "7eb4093935e02d763ac5705a799ddf0f2f844aaf5792621c1421cc62f98bac6c",
+      "afterHash": "3099cf1f9ceae56c83c1282fea722c7747847f7ff49d98c473e20fd44b584cdd",
+      "supersedesAfterHash": "b7cbedc2df20bfbe2dc0a63cf94d94c8fa718581f7a1fd5bd41fb2c2db12fe65"
+    },
+    {
+      "id": "43-pwsh-nslookup-srchlist",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "adb89542d3bce51db79dadeb1d7ad1ece2e4b1ad48aa9d8b44bc5fa61a5ec46c",
+      "afterHash": "5b2cc853e60ad26bcd5c29a02cf43cc87b9e372147607289acbeca5edc3f86f3",
+      "supersedesAfterHash": "d2dca9a088fc2a3ab188ef84b5f02d8bd7f75a0eb118c590a7aa26f86d7cf591"
+    },
+    {
+      "id": "43-pwsh-resolvectl-search",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "56897cff15546b1f54cf1169f23682bcdeca40c48929a4cb1e7a3fba67212bc6",
+      "afterHash": "f5fbece8bab4fdb4314d432c8128334023d36d97e5a9eb405dcf33691cf487d7",
+      "supersedesAfterHash": "0b9e7d5199b262ff422e5092e62ee5d0453bbb0aa5fe2e08d006110fe7345e17"
+    },
+    {
+      "id": "43-powershell-ssh-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c2fcf1c3b7a9d96ee7f8694ac077d196f5a9a7b012d169f7d2250d584825e62a",
+      "afterHash": "52a96cd2d639b12572dfce37e4b2c97ccb64c415201dcfcb00f1499f4f44f43d",
+      "supersedesAfterHash": "a4302c827c55748a35dd2c240bbc5335c65438541aa53b079263a90f77563619"
+    },
+    {
+      "id": "43-powershell-ssh-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a142f40f600312c4f8ed43f0191fb468e1dd4ca9ea5273df354c08b9333a4d41",
+      "afterHash": "5ca50a75c1550d5af3d281a44588867d7aa1c5cf233addc928aba668a8c5eaa0",
+      "supersedesAfterHash": "49effd72cc9e4f15b890bbb28a3149a89a99100a37396c314633415d80e58dfc"
+    },
+    {
+      "id": "43-powershell-ssh-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9a20cb95ae76aa1c9120aa2aac8015509ef5d6f0149328e5c962423b0fdda67b",
+      "afterHash": "f6b8163cc6a58e08a8169444075915a322272c6c8034da596ac8bbaff4ea7e3e",
+      "supersedesAfterHash": "b4ab2634f2fde477437e354695f987a2da61ce4825e49f8e3fea814050578ae7"
+    },
+    {
+      "id": "43-powershell-ssh-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "5247d4855eeae64505f0f1b1f13c0a926baffd9148b7437b7f231933438a425d",
+      "afterHash": "686d2bdeeade3d079d97b4178e312383abbee18c53df81104752e9f027295105",
+      "supersedesAfterHash": "58fdb6599eb1681a67a26781837dc5759b8a5f49f8463cb9f24f3482404e8097"
+    },
+    {
+      "id": "43-powershell-ssh-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "728ea67e69f64a44f4d9e71159c967a76bfa5a909d9130ae984500107908c792",
+      "afterHash": "a6f888e102818c8dd372d7a6127818f823032b37a7e608faa41451416131ecce",
+      "supersedesAfterHash": "a8487ec3c0116cb9dfa595ea661867e6559319d227cf585595fb9b79ad69337f"
+    },
+    {
+      "id": "43-powershell-ssh-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e99b0fd7079b39021c26273631f300c3d22fa4b7d1d6d0d1466de13b3f976b2b",
+      "afterHash": "9b80a645a0d9a24066be24dd25d4fe68a05a2a6a886a9cdd0eb8f36a01ab13ef",
+      "supersedesAfterHash": "e96ee7e4f95c8642706fd551efd1981f52d71cd18a5ecab92636b158a4db22a8"
+    },
+    {
+      "id": "43-powershell-openssl-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b224c2d08db8ce0418a5fa4e9597eebefa7eb97509c5115a6b3c973120e1e117",
+      "afterHash": "17983dc17c78e4854c66cfd3e350d52e9c15689e0ed681dfd06bafab36f4fd24",
+      "supersedesAfterHash": "3dcb96ee696c72c6dc23ed2c0d61899dce470f83ecd384bb9efd6991445a0c42"
+    },
+    {
+      "id": "43-powershell-openssl-0-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "81a2c0adbf162fae87183603564a633cb26366d8b174398227ca5a34b30c0032",
+      "afterHash": "56b12cfa824d98b9391b6a2a850785bd72d8ceae906ef09b166b170d841e8ebe",
+      "supersedesAfterHash": "5032b5cd4e140992d95b9041930037e9ef32cd418890abca6d65190098c0550e"
+    },
+    {
+      "id": "43-powershell-openssl-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "febcf0cdd9e369b9f073e4c33dac110fe68de9501831618cc90cd96b764f4586",
+      "afterHash": "c0dcdb97d33317807ee128dc6e926437e83c87a0aed40ec38473c755e29e6286",
+      "supersedesAfterHash": "2262213c3eae2b025718070960bf0e8c2d1cc7ceef363b2f471edbfbaadb05b3"
+    },
+    {
+      "id": "43-powershell-git-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "89fcdc841f45c0a1400dc63a1d50024382cc64c437d90e690d6d9be226cbf4e1",
+      "afterHash": "f5b2f3960191bcf92eb7e529f5c9a8d22c9b2ecfb4f04acf1d8864de7cf6d3cc",
+      "supersedesAfterHash": "8627028d8d52ba9ead4515ec1dfbbaa624b6449d91c6129dbcb61557ac03881d"
+    },
+    {
+      "id": "43-powershell-git-1-single",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "0906720e2ef3176cd1304ac173bf851fb8286c80b758b68e41385aac65eb8ca2",
+      "afterHash": "2bba349f699a2cd8097d42b6e0479058fe85ae33cc8221967bf6d39d6adddb07",
+      "supersedesAfterHash": "5d412fe30f99cbf114b66bca8ebebe0215fec65a61441c0e5c23f56306f4f535"
+    },
+    {
+      "id": "43-powershell-git-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "662edf3c7c4c46537bfe24dcab1e4ce305ea3aae0dfaf43fe4f9f37972876108",
+      "afterHash": "bd5d91f855403af21d7237b743fc67d4d535395c32c6efd9a9dd68c0cad6f4b7",
+      "supersedesAfterHash": "5abe13c336da045d7fa16f602b512d798a19464c6fa8a5c8b805744e36cdfb06"
+    },
+    {
+      "id": "43-powershell-FINDINGS3",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "247698785176e93ba0beca50a6aab07438d25f2ff07c0b751f6a48aba3a508fc",
+      "afterHash": "cd90447d460c055ccff95b56472d69ba2d9f76fee61276fed81a2dddf2278a8f",
+      "supersedesAfterHash": "5dc30cd1346adc6754bf79cae6f968b320c1cffc73478f600f6cfe6e366da7bc"
+    },
+    {
+      "id": "43-powershell-live-tsig",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "38e26c8fe91a44594e0718e297501468b7e1de0c3da2bacd54c17a7fa735fe08",
+      "afterHash": "9f5db1ed16cd9350b42770e0ff5823c6908479e3afd77d6102cde2d420ac444d",
+      "supersedesAfterHash": "a489166eeb767039f47c27cffd259c22e92e98fb534d4eb84e2c0f6657b898b7"
+    },
+    {
+      "id": "43-powershell-redirect-cross-host",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "934a05c7dda8a0ced076b04d6ee67988a48984fa1c02852c243d0560357138fb",
+      "afterHash": "39ef7d46ec8ae6737f12aaffaf40eb3492220d6b588303d103af69e5d73d3666",
+      "supersedesAfterHash": "a1e14fd2ddad840fefc87ff8e65486de2790da8e8a0c629ea22722da007dd577"
+    },
+    {
+      "id": "43-powershell-curl-default-config",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e890f47cc54b649b216afdbd3f07dc23b1a1c4513c3345e0bc6af69667500e02",
+      "afterHash": "032601dcd6b6ca0b8f9a73c12b5c509d1f63e047f324365d900834f92c706d93",
+      "supersedesAfterHash": "71fa3f88f5b2c09d95605688fa359b55daa370fb49c94624ebebb3ae8ec0acf1"
+    },
+    {
+      "id": "43-powershell-nslookup-srchlist",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9da9c5b9fe671bc790ca7becd364aa8e63cffdef9ccaf5cd79289c3c945a769d",
+      "afterHash": "35293cadd2400ee7966673d83adb4385a39dd8a693e2855b32cbea129bc7d9cf",
+      "supersedesAfterHash": "7fd906c834600a8fe1ea34da5f819428ce0ec25987f5c356f06aed64e71b8fce"
+    },
+    {
+      "id": "43-powershell-resolvectl-search",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "f71d58c875009be1450d59e69d088e1581afb5a90ddbd67857e6217312c58742",
+      "afterHash": "7405aa6ed45ccc185757412cf738932b4b26360a2adda88fcafc96d32a53371b",
+      "supersedesAfterHash": "571176c731c07330fb69ba4820dea6911259d9d582b1d86e708f8387d9ba0098"
+    },
+    {
+      "id": "43-cmd-ssh-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9473db8d49096d1f6766e8a04c14f817a9f82537771fa7b37ad3c92b32727282",
+      "afterHash": "05d3160913a7a2609e8e60690d506ded4de801b48117dd124fa23c1ef60779a7",
+      "supersedesAfterHash": "41658d29c6c0bb387f40920e2a222b728651956979d89027a2ea4987016c9f1d"
+    },
+    {
+      "id": "43-cmd-ssh-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "23a5211b432a237325662562c483be034637f50a60f34e12c314ff9b2261efb2",
+      "afterHash": "5fa139956b527a8de892fbd1656084f18d34766d74c40a83ef1525431c98558d",
+      "supersedesAfterHash": "48a6a6e582afeae1e6773a099d33753411a4b575ac6f3f47e0ad6d472dd5b4d3"
+    },
+    {
+      "id": "43-cmd-ssh-1-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "8d5d3899576e5c0da3e7f07c1eb95dfaf1e4fce7af253bf543656825dfa6b113",
+      "afterHash": "71231c1bb136882b9ee199d1f886db3d9a4b112db49ab90868cd8f5b3556a7b4",
+      "supersedesAfterHash": "062218399fe66e8fd4fe04754acc836e2824528b08140167bc871f3e4e64055f"
+    },
+    {
+      "id": "43-cmd-ssh-1-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "da9ca505c7a9f0d27ea72f4c762a93285781fbb85620fb0b994cf71486010cf0",
+      "afterHash": "0dd041e76aaf33b2fa5cd036acd26978c76bbb0976e2fa1c8c9f3f71687e53f5",
+      "supersedesAfterHash": "6d6621ce13a4b18e176131bcd6dee0a31e021263e66694bfef7c73cb92fe8acf"
+    },
+    {
+      "id": "43-cmd-openssl-0-none",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a03829adbda3a5fdecbefd125acf91ea7b4aef771e459e1bcdb33eababe90b62",
+      "afterHash": "b82edc98f961c5f38328a9bb5f4f9bb613b5116335b819d8e55a2773497d5047",
+      "supersedesAfterHash": "6d65a6e02e57aaeea1e3f2215d40a008932f25bbcb897f792f05d3a038e90ef6"
+    },
+    {
+      "id": "43-cmd-openssl-0-double",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a0f509a3923cbaa881ab95eedce787f5a0b63ddf0418edbc2f0dbc3b2032abca",
+      "afterHash": "b8cabcbd4edef468643c4c70326a92d3603f29740d94bd74978cbc49a651614a",
+      "supersedesAfterHash": "a13b433add6039a80b0c30d3af4be805062fb4fe141d419fb40b8a98c2d29ecb"
+    },
+    {
+      "id": "43-cmd-FINDINGS3",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b78a9c4fa28d52f0c9b3fb6f7f23ee7be8eb4431c035e63f62d67163b14510e9",
+      "afterHash": "ccc53e161fbc363df57142d91433ca91a1b34f3e3af80d508f8e7ac7e6d476e1",
+      "supersedesAfterHash": "8a00c2cbecde5ea2af252f84aee08f80f7eb318cb43facf0bc937117617c2d84"
+    },
+    {
+      "id": "43-cmd-live-tsig",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "5e00ab4884863610378f69e903ab23a9d17df77b0afb9015a0f6f2d1c03d2366",
+      "afterHash": "ee126be47f0f38d8d93d4b31eeb2f3f8913340200a3f84aebab0547fdaf058e3",
+      "supersedesAfterHash": "7bc77b31da6fb70f76805be2d25a59f3429c7c4165dd1fd3f1fe55eacd403fe8"
+    },
+    {
+      "id": "43-cmd-redirect-cross-host",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "53ad562d009ddf3cdefcf0949ae1fda67e019369888486f82bd8b507dfaf7423",
+      "afterHash": "8fa9b9d4cfb303f4dc58252865c96fa7068e50393aca1096d3ee49ab6c3a1188",
+      "supersedesAfterHash": "d0d3c91f77de0675102581f3bf73daa87032fb2362412423c1742438d7cc645d"
+    },
+    {
+      "id": "43-cmd-curl-default-config",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "c1e38e65163d43a44090ead01b95f26383a27e45ed003d3f707792a63a2cfba0",
+      "afterHash": "1660d2b119d82815f657a5864e2350367ba645569a52a00aab4a82ea0ad5bf8c",
+      "supersedesAfterHash": "e52b1215f735006dc0936a39218d51957687d9b2764e871c165549d86dc1ffab"
+    },
+    {
+      "id": "43-cmd-nslookup-srchlist",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "61cc5239a77e30f4a865c7646fdf8ddcb51da6cb84e7414edcbc02bad2033b25",
+      "afterHash": "3d1b6a31fd815b60f156fa04d14763763620ec99c5fa77e6c15e5665d332587e",
+      "supersedesAfterHash": "ee5cb18ad8041660081150b05f27513f61d88dc678f5a7a0054c652b53dc4a88"
+    },
+    {
+      "id": "43-cmd-resolvectl-search",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "bc8d9476e1aff3e5f1a068d7b503ca5c96cb03889e906659e3a6358ca0bc6e8d",
+      "afterHash": "b1b3657569ce43b42b357fe48cb4ee23914b42acbe84bf414740520ac9e554a5",
+      "supersedesAfterHash": "b814a093ecb2517a9fcf4ebbd4efdf3341f39fb3ae8b1f2787a011b46661e91d"
+    },
+    {
+      "id": "43-bash-comment",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9da36f195b0a60ff6bb527e45f8f114217024ff50d2e057324cbe47bee2ab528",
+      "afterHash": "94edd14e59b557a6db88c26c88060453a5561f104c504be38e963ebf6cfb69a4",
+      "supersedesAfterHash": "c77e9e587b9d53ec2edd84cba911e033fdc4ee14755b3a4e0917f15d8bc8d7d8"
+    },
+    {
+      "id": "43-zsh-comment",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "f6c36d009ffd8f10301b6a2831ab77cd2395f4121cf2c8677eba727721163ebe",
+      "afterHash": "9424266409ea9ad5c2316cc110c5587aa31ca0f778934a43401d396653f67522",
+      "supersedesAfterHash": "42c450c7b036083263c7d4bc8f32d756afe0f29d83d678d34fca22af746cc3e6"
+    },
+    {
+      "id": "43-pwsh-reference-suffix",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "67ceafd0947850320db4bfbdfe27bf314b429863d3f5cf96e440f452be2a9143",
+      "afterHash": "4d2afb6c1004a4df04ed769dc10cf21b8b375a0fdf3375f6e0130f1e2410dfa9",
+      "supersedesAfterHash": "2b6e947d44b7ceac94a164318e4b08a63afa271f22fa5f0dbcf1fac11450c9b5"
+    },
+    {
+      "id": "43-pwsh-reference-boundary",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "02f768069b3f66b3b065a3afa4cbcafd764c44b5cd0915b7b281420b53c4b33d",
+      "afterHash": "81b8675a44c2577cd2b92fbd337676a910a2f88ba8e4be3e949c85862350671e",
+      "supersedesAfterHash": "162ab6c07b4da5803d91eb1448ef8f96fc9cb504cab365fdd40e9d9d0be2a255"
+    },
+    {
+      "id": "43-powershell-reference-suffix",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "d3fe54e45f72937df4f4c351509efc5ff0b563e90951e6518b6dd23c25487a8d",
+      "afterHash": "d8d38b91545ea8902c0929833e96075c82f250812fa96e1dbf593dd7b776562f",
+      "supersedesAfterHash": "27b5f2bcc72c5417032817c1a17c1d32aafdfae44cca43caf6c86015b31bf4c6"
+    },
+    {
+      "id": "43-powershell-reference-boundary",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "5347e950764009d073dbb7e913d6cba7a2fb573ad6a30a9c443b1a4682db353e",
+      "afterHash": "157d05f7a9d0c324c791533b5351bcb260e8b821290e75ae3f39a3fc9a5d3a20",
+      "supersedesAfterHash": "c4fa389d3c3899863ee3cc7b0680f4c275c8dca43f8793c8c9de9c0b8bc5b17c"
+    },
+    {
+      "id": "43-spike-03",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "aa2416ef94d5a98276e060ba4e09f09478f41bb70af059f6b473e258fca7bbc7",
+      "afterHash": "7807c376e001983572ee1a22c9d8c64ef7da6e22d7b7c0ba660e2a061e8348c7",
+      "supersedesAfterHash": "c497e6ce0cdb2071f116d370d4d15ae7d64da3c5459a6ee6b4b9968ce749fc3b"
+    },
+    {
+      "id": "43-spike-09",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e775a7bfe7a4a5a5d1daf3c85d4a163838c8bfdf0d01303ff82941fec380d6b9",
+      "afterHash": "695ac294d43150fa4f813d2bfdc7c96fecd3980e9f52d769a0b942141dacf7d1",
+      "supersedesAfterHash": "2afd94f1efb637c998e941dcd025cdc8e54751d53e449c8f9b6063b5fd0fea4e"
+    },
+    {
+      "id": "43-spike-20",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "b1f51f8c8b7fbd1b8cf51474b86510fe005890e6c4b4dab2add3754fafce297d",
+      "afterHash": "37cc792b5772152b857d9bc57a70ab2ce8b8c3283c159eff3e449e7ebb8f9c49",
+      "supersedesAfterHash": "c326eff72430ce188264b2e2733d65eb480282127fd1251b5a7358d54bd77039"
+    },
+    {
+      "id": "43-spike-32",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "43a4bf038fbe0a2ac64cfab53e087bb9d3dd9727b2bc586d89474ab354266dea",
+      "afterHash": "7b187e3037fd5d021ea0150d238ec34b131541e15b10c4d123aa14e3c6b90768",
+      "supersedesAfterHash": "e33dface136d187273c279329df23622ce3c9356c513c9e88f597d102e3d9752"
+    },
+    {
+      "id": "43-spike-33",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a910f74dc4d18fc45113bf0a90c9de9126ba00cea9137a06e5e0e25048da5278",
+      "afterHash": "4988cbaa8aa59388155584dbd8d644ec2cf9acfdc2e3937bd111f7fd71206baa",
+      "supersedesAfterHash": "d63260e2856fff64d88c40c1e8f641a7dc7d39dbf990ed81ddacdba691d15378"
+    },
+    {
+      "id": "43-spike-44",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "46edfa0b8dd9e5dad30559e1eca5ed192cd14974aa083f44b541f5f37ea7c4e1",
+      "afterHash": "7be143c1213b437145b868eccc13c9e58d1b0f0d163984d2593cfb12acb3d746",
+      "supersedesAfterHash": "6c13056375520de89adb42a1540c102adce1dd4dd21adc663b3ce993694678f5"
+    },
+    {
+      "id": "43-bash-curl-5-none-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "74b7d8fde0b8d8e9932d11f326379978bf3330f8fa6b71ccfe8a9e839b87f581",
+      "afterHash": "d952fbde49c19faaaedcef4df7673c3adf901ce36678bf1ba8b7b49667f59fad",
+      "supersedesAfterHash": "88db251ac7472d3f6368b043fdba884e8fc673ce283e956f98b3f9d36e5e7f5c"
+    },
+    {
+      "id": "43-bash-curl-5-single-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "9089c6d9ed5d5f416a5043f689bdcc3c8fdf66dc3004959de2563cbfda83c3c8",
+      "afterHash": "e238245d3f2ad3ff8dda10bc01843b18f5e1b4de15d03f201d216e7d2dcb52d6",
+      "supersedesAfterHash": "c3fd7eea043798c5b25370abdaf6493c3b7381edcb073cbb334620cc3b431b53"
+    },
+    {
+      "id": "43-bash-curl-5-double-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a02c892f8378733aaca44ec3d1d04b1737f4324850b05a5380db6804a07dfaec",
+      "afterHash": "653d43ef76ee038c144be9843dd229d89e790c6095fe8a62dbc79f7e9e3d08d9",
+      "supersedesAfterHash": "a62e547a67edfc5922c50c95c8040b7374c8e93c882da82478bf6f19cd87a423"
+    },
+    {
+      "id": "43-bash-curl-5-ansi-c-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "ae29983aa41f657280b832b534e7e435d38e046240bcce660bedf681e4d3d359",
+      "afterHash": "41fd861688aeb4325d52f558a0673b3069e8e2d4229eee4f3adb3486779656ea",
+      "supersedesAfterHash": "068f5a2e9a2ac74e6272198879d44825065a9e9bf12230a39d6dfd88e6ce3c3d"
+    },
+    {
+      "id": "43-bash-curl-5-escape-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "7355b6d9f6011995d483217586ff7a55e96c510ee75bedc86c6fab1d2d744ec5",
+      "afterHash": "4c5fbceb117e3abc56d7d7ace9bb02080d6ec5ae8f1b8625e7d85431a391c00c",
+      "supersedesAfterHash": "e642bfec3de97cd200df75e9583ae378b33972dd296bbf48d0ffce2b9a5caa57"
+    },
+    {
+      "id": "43-bash-curl-5-concatenation-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "82546e0360eb0a67fabcbb9732e276d93329ea27469e149fb32f8640ff525415",
+      "afterHash": "de5ce5fc9a81bb7c673c39df88788d390f7c4a619e2285f079a24d6554c0f79f",
+      "supersedesAfterHash": "ef53c9e9ba985bdeacef867e5c4d266080fd4cc81c06618b6767468e50d31bd8"
+    },
+    {
+      "id": "43-zsh-curl-5-none-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e4cb74d5752f2d87b6e2ebd494c50aab1e032c2e04a018404ecbed7486f575ae",
+      "afterHash": "ae703871865f8da20fe4e6f5ea0ec3fa661aec2cdd4523c70063ccb7b1a1e276",
+      "supersedesAfterHash": "d34f28c724daa34d435a0855ea8e1154228dc45718e83874a0d955c7e01ba310"
+    },
+    {
+      "id": "43-zsh-curl-5-single-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "074f2df7f3cee76894cf8d7b162d22365dd469c97acebb8416b267e6f233eb9e",
+      "afterHash": "5480695b06a1831a8ccb375aab2fc989856059009b100f0128b7992c54a0af8f",
+      "supersedesAfterHash": "50fcd63f588a9b3c2044ad782fa8fda91c5d8b5226f16c447125a5f5c9679828"
+    },
+    {
+      "id": "43-zsh-curl-5-double-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "6e0270c5bc84868f6cbafcb2cb21f6b4b8189a11215e971751b30c89bacb1c98",
+      "afterHash": "7daee8834c06f4a1b41d08ac739dafe9e3d78dec931f0f8b8fa78b97c105d940",
+      "supersedesAfterHash": "84ff3f5660bf42bca0da8ca4b69280b7034f98b57666e836aaac266f31107299"
+    },
+    {
+      "id": "43-zsh-curl-5-ansi-c-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "e80420cfe82376ed53299361485c473ce88130b4b8e90f0bbaa283b0e236373f",
+      "afterHash": "be50a178457c1f6f76b536c9e5eb6177e9362c095438945f7c65c487e32cb38d",
+      "supersedesAfterHash": "2e0f7afa920f42aebe0564313b5e49d5468fb79e4b34c71f3111b6bd64d3e5cc"
+    },
+    {
+      "id": "43-zsh-curl-5-escape-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "7ff1c69af6d289dd7c622980b847c388ea2dcc8e877c286792324fe3e47e278b",
+      "afterHash": "413b6c089b9df158d1989bc4978b50b2c80ca5abee5b689acc774037dbf6d622",
+      "supersedesAfterHash": "0205d2d2e6d5f82f502993aeea25fd118be4060f2107a3c0ff7855a189ad1c8a"
+    },
+    {
+      "id": "43-zsh-curl-5-concatenation-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "41f7ba036896c2148af10a5c0a7403cc5445cb7c737c6cd0fb4702134ce26b31",
+      "afterHash": "c059da728a1c76e90ea9615cd9e1adb977a248bccd348d7435c45425d20ab106",
+      "supersedesAfterHash": "95feb80e8147ee456a1504518cca74b4691aab31a5943e6bb850ab9cf60714ec"
+    },
+    {
+      "id": "43-pwsh-curl-5-none-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "6ab772e65a6a6e0e54b71d1674b2588386d7751a2dc046b5d12c941837db4116",
+      "afterHash": "92c6b2d0cf42dba5ecccc55b3b7fb81b2d381f0da40e51e831b325fbed8d29a5",
+      "supersedesAfterHash": "ed0d26d868e5dde5a32736add8150f4fcd2ee764ca1ad5cbd2b5408acf4acbae"
+    },
+    {
+      "id": "43-pwsh-curl-5-single-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "d3ea3474913c46cf6dcf7512c5597d6ed66f8e6217777e3aab94487ae116d92b",
+      "afterHash": "956893d2c05670d91c204b9f09937947563d1e95c9d52228a975e48931dc76e1",
+      "supersedesAfterHash": "59516c92f201564669daad93aa9d2566e337117a6f18290cdfd404078b468cce"
+    },
+    {
+      "id": "43-pwsh-curl-5-double-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "3217d92c815380253d1172ab3c7ce565a6a30499c2bce69a087c6fa4b2cda327",
+      "afterHash": "acd4f0f6eeccfb417771cc45d3000e636b6a04b607a20b043a498ab87e5045e9",
+      "supersedesAfterHash": "827c93371eddee551b0824fd0d54876c4f00dffcc6bb4a1058ef410680bbc3a7"
+    },
+    {
+      "id": "43-powershell-curl-5-none-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "a699cbfc30d3cb2cc9db5c37ceb310bf6f6fea592c0e2b2dea3f6ee2c03dee3a",
+      "afterHash": "1457401b14c9010827eaea8553a702debd13cfe10be103b66c7ca3297b11d039",
+      "supersedesAfterHash": "5a20b7442834fd62edb75a4032768d0e1d74b8a43b1cad5db0c06e80d85a9774"
+    },
+    {
+      "id": "43-powershell-curl-5-single-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "5c735b1ef8b20a035fbe067ee6c9313d0b9f8e06d32f50d688b65613fe732303",
+      "afterHash": "fbe59fa2dc1b7c227cc8fe50e3bc5ea5572a4cdcc606050ae8ec2d60496f60fc",
+      "supersedesAfterHash": "52b84a3c1a6480f93dbbbcee4ed40b575366bf7a3a972b60b0f9771de2c05420"
+    },
+    {
+      "id": "43-powershell-curl-5-double-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "837d7575c895a745e9fb2347054a69eb99e151906cfa49bad13f8847f93e4607",
+      "afterHash": "67496ba01d29ef0a90dcfbe938dfdb75b6959c827dff706a895f36f6d051a47e",
+      "supersedesAfterHash": "1a255b9e2fd93dc97c3a8df3b644c980578fac60c98a9b9b32131ab72fb4b468"
+    },
+    {
+      "id": "43-cmd-curl-5-none-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "2e78b1e23e09a81c3cd0d7d2d917bd0e4dd7a7f21d7cf4a6feccd948b700ee7a",
+      "afterHash": "61e812e404c847af73aa54adfd516e3fcbc387d41ef7bfbba026e3dda0fb9459",
+      "supersedesAfterHash": "d8121e6614578e850093159509527d674f88a90efb5cfeb55fc082dd7812d7cb"
+    },
+    {
+      "id": "43-cmd-curl-5-double-allowed",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "1afed3b75e20c6590519aa80908f8b63e47e983386f34e8d2b0f0117af211961",
+      "afterHash": "edbf5f0b909024cad89727ed33f9cac27dc0107064d67424746c9cc937f69ec8",
+      "supersedesAfterHash": "127a5f9cadc2049a73b610be20773dc16a010278dc032e8de863040c75698612"
+    },
+    {
+      "id": "43-bash-historical-tar-protected-extraction",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "4423d93b24ae644cea7c47dc39a24477ba65cdde48ed443d0dbdd6f7e7310f74",
+      "afterHash": "921b42aa012299a169b16ff416c151ef993055f6bef746ecbaa63a6be6c7fdaf",
+      "supersedesAfterHash": "d6244a5cbfd44624a0f298d45264b7c1f0b9ddc19590b7f08cc30151747e89c4"
+    },
+    {
+      "id": "43-zsh-historical-tar-protected-extraction",
+      "explicit": true,
+      "date": "2026-12-23",
+      "rulingReference": "owner ruling 2026-12-23 (V114 ordinary-text patch; destination engine moves to 1.1.5)",
+      "reason": "V114: move destination fixes to 1.1.5; 1.1.4 is the ordinary-text patch and retains the 1.0 analyzer, following the V111 to V113 precedents. Supersedes the V113 target amendment; preserves the original history snapshot and all prior updates.",
+      "beforeHash": "15245bca58d899b9005b0adb82d45c9e43bc68f3ebb2187fa7fda83534d52d66",
+      "afterHash": "11d848f9a62d0167750f2df38acb17dcf463dec0cb7e89376ee037033be2108b",
+      "supersedesAfterHash": "bb1cf3bbe0c837ba7b671152ce940b5cee4bd8f47d762e4c7a8d4ad3e77c2023"
     }
   ],
   "historyUpdates": [

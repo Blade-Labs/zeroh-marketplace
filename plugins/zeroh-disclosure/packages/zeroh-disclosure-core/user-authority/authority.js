@@ -170,7 +170,10 @@ export function slashFor(argv) {
     return `/zeroh-disclosure:settings ${[command, ...rest].join(' ')}`;
   if (command === 'reports')
     return `/zeroh-disclosure:report-miss ${rest.join(' ')}`;
-  return `/zeroh-disclosure:${[command, ...rest].join(' ')}`;
+  // The command's `!` block adds --yes itself; the user never types it.
+  const typed =
+    command === 'uninstall' ? rest.filter((arg) => arg !== '--yes') : rest;
+  return `/zeroh-disclosure:${[command, ...typed].join(' ')}`;
 }
 
 // Words of the arguments as a shell splits `$ARGUMENTS` in the `!` block:

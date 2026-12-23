@@ -12,6 +12,7 @@ import {
   isDocumentationPlaceholder,
   unquotedNameAt,
 } from './documentation-placeholder.js';
+import { isOrdinaryValue } from './ordinary-text.js';
 import {
   findPersonalData,
   LIBPHONENUMBER_VERSION,
@@ -567,6 +568,7 @@ function keyNameRule(setx = false) {
       !NON_SECRET_NAME.test(match[1]) &&
       !/^\d{1,7}$/u.test(value) &&
       !/^https?:\/\/[^@]*$/u.test(value) &&
+      !isOrdinaryValue(value, match[1]) &&
       (slot.quoted
         ? !quotedNotSecret(value, match[1], context)
         : !PLACEHOLDER.test(value) &&
@@ -599,6 +601,7 @@ function connectionPasswordRule() {
       (v.length >= 4 || slot.configuration) &&
       !PLACEHOLDER.test(v) &&
       !/^(?:password|passwd|pwd|pass)$/iu.test(v) &&
+      !isOrdinaryValue(v, 'password') &&
       !(slot.quoted && quotedNotSecret(v, 'password', context)) &&
       !(
         !slot.quoted &&

@@ -9,6 +9,7 @@ import {
   NAMED_TOKEN_RE,
   TOKEN_RE,
 } from '../../zeroh-disclosure-core/token-pattern.js';
+import { isOrdinaryText } from '../../zeroh-disclosure-core/vault/ordinary-text.js';
 
 export function variants(secret) {
   const out = [];
@@ -71,6 +72,8 @@ export function exactFromVault(entry) {
   const value = entry.value;
   if (typeof value !== 'string' || value.length < MIN_VAULT_EXACT) return false;
   const source = entry.source ?? 'detected';
+  // Also for a value an earlier version stored to match everywhere.
+  if (isOrdinaryText({ type: entry.type, value, source })) return false;
   if (entry.matchScope === 'bare') return true;
   if (entry.type === 'PERSON' && !source.startsWith('reported:')) return false;
   // A single plain word found by its surroundings, typed (`password=<word>`

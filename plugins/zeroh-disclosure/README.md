@@ -1,7 +1,7 @@
 # ZeroH Disclosure for Claude Code
 
 [![Licence: AGPL-3.0-only](https://img.shields.io/badge/licence-AGPL--3.0--only-blue)](LICENSE)
-[![Version 1.1.3](https://img.shields.io/badge/version-1.1.3-green)](CHANGELOG.md)
+[![Version 1.1.4](https://img.shields.io/badge/version-1.1.4-green)](CHANGELOG.md)
 
 ZeroH Disclosure is a Claude Code plugin that lets Claude work with your API keys, passwords and
 personal data without the model receiving them. Before anything reaches the model, it replaces
@@ -454,7 +454,8 @@ The limits:
 - **Claude Code's local session files hold real values too.** Claude Code stores what you type as
   you typed it (the proxy masks it on the way to the model, after Claude Code saved it), and the
   input of Edit, Write, MultiEdit, NotebookEdit and MCP calls, which need the real value to work,
-  and values shown under an unmask. Other tool output and file reads are saved with tokens. A command that copies, uploads or prints these
+  and values shown under an unmask. Recent versions also save a copy of each request as it was before
+  the proxy masked it, including what CLAUDE.md and @-mentioned files hold. Other tool output and file reads are saved with tokens. A command that copies, uploads or prints these
   files runs with a notice; `/zeroh-disclosure:settings uncertain block` stops it.
 - **Destinations built at run time.** The destination check covers every host a command names. It
   cannot see a host that a script computes or reads while it runs. The guard on ZeroH's files

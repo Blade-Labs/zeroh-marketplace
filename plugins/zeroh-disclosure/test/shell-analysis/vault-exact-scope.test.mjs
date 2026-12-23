@@ -306,3 +306,45 @@ test('a promoted earlier entry masks as a freshly built matcher does', () => {
   assert.deepEqual(warmed, hits(), 'warmed and fresh matchers agree');
   assert.deepEqual(warmed, [encoded]);
 });
+
+// #3008 and #3147: an earlier version stored these to match everywhere.
+test('ordinary text found next to a key is not matched elsewhere, also when an older version stored it so', () => {
+  const p = tempProject({ env: false });
+  withHome(p.home, () => {
+    const vault = new Vault(p.dir);
+    for (const [type, value, source] of [
+      ['API_KEY', 'handoff/orchestrator/briefs/', 'detected'],
+      ['PASSWORD', '-'.repeat(24), 'detected'],
+      ['SECRET', 'the desktop door principal', 'detected'],
+      ['API_KEY', 'docs/roadmap/lib/', 'prompt'],
+      ['SECRET', 'the typed plain phrase', 'prompt'],
+    ]) {
+      const token = vault.tokenFor(type, value, source, {
+        matchScope: 'bare',
+      });
+      assert.equal(
+        output(`see ${value} here`, vault).text,
+        `see ${value} here`,
+      );
+      assert.equal(
+        vault.entryOf(token).value,
+        value,
+        'the token still restores',
+      );
+    }
+    const kept = [
+      ['PASSWORD', 'correct horse battery staple', 'detected'],
+      ['PASSWORD', 'orchard/river/copper', 'detected'],
+      ['SECRET', 'the reported plain phrase', 'reported:user'],
+      ['SECRET', 'the known plain phrase', 'known:.env'],
+      ['API_KEY', ['GhIjKlMn', 'OpQrStUv', 'WxYzAbCd'].join('/'), 'detected'],
+    ];
+    for (const [type, value, source] of kept) {
+      const token = vault.tokenFor(type, value, source);
+      assert.equal(
+        output(`see ${value} here`, vault).text,
+        `see ${token} here`,
+      );
+    }
+  });
+});
