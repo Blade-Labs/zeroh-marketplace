@@ -37,8 +37,8 @@ flowchart TB
     Model([The model])
 
     subgraph Boundary["Boundaries"]
-        UPS["UserPromptSubmit<br/>sees the raw typed prompt"]
-        Auth["User authority<br/>pending request + one-time ticket"]
+        UPS["PreSkillShellCommand<br/>Claude Code says who started the command"]
+        Auth["User authority<br/>one-time ticket"]
         CLI["zeroh-disclosure CLI<br/>requireUserAuthority()"]
         Proxy["Local proxy<br/>masks every request to the API"]
     end
@@ -64,16 +64,21 @@ flowchart TB
 
 - **User authority for management actions.** Turning the proxy off or on, `doctor --fix`,
   uninstall, allow rules, unmask caps, clearing the vault, keeping receipts, the banner and the
-  `uncertain` setting all change what ZeroH protects. A slash command's `!` block only records a
-  pending request (0600, 60 s). UserPromptSubmit performs the action only when the raw typed prompt
-  matches that request. The CLI refuses these subcommands without a one-time ticket minted on that
-  path, or a human confirmation in a terminal outside Claude Code: no Claude Code environment or
-  ancestor process, plus a one-time code shown and typed back on the controlling terminal.
+  `uncertain` setting all change what ZeroH protects. PreSkillShellCommand performs the action
+  just before the slash command's `!` block runs, and only when Claude Code (2.1.332 or later) says
+  the user started the command, it is this plugin's own, the session is Claude Code's interactive
+  terminal, and the block is one plain call of that command's script
+  (`lib/hook-steps/pre-skill-shell-command/typed-command.js`). A prompt Claude scheduled is
+  not the user's. The hook then stops the command, so its `!` block never runs. UserPromptSubmit
+  cannot tell the two apart and decides nothing. The CLI refuses these subcommands without a
+  one-time ticket minted on that path, or a human confirmation in a terminal outside Claude Code:
+  no Claude Code environment or ancestor process, plus a one-time code shown and typed back on the
+  controlling terminal.
 - **The local proxy.** Every request to the API passes through it, so what it masks never
   reaches the model, whatever a hook missed.
-- **Planned opt-in strict mode** (1.1.3; absent from 1.1.0, 1.1.1 and 1.1.2) adds Claude Code's own sandbox as an
+- **Planned opt-in strict mode** (1.1.4; absent from 1.1.0 to 1.1.3) adds Claude Code's own sandbox as an
   operating-system boundary: its network allowlist generated from ZeroH's allow list and its
-  filesystem rules around ZeroH's state. See [Destination policy (planned for 1.1.3)](#destination-policy-planned-for-113).
+  filesystem rules around ZeroH's state. See [Destination policy (planned for 1.1.4)](#destination-policy-planned-for-114).
 
 **Best effort:**
 
@@ -85,9 +90,13 @@ flowchart TB
   is unknown. Neither can a Git command that talks to a remote without naming it (the remote and
   its URL come from the repository's configuration), nor a `gh` command that names no host (gh's
   configuration picks it).
-- **A nested `claude -p "/zeroh-disclosure:proxy off"`** imitates a typed prompt, and code running
-  as the same user can forge the hook input or read a ticket from a process environment for the
-  milliseconds it exists. Per-turn tamper checks are planned for 1.1.x (phase 51); they are absent from 1.1.0. Stop verifies signed receipts, which does not check forged hook input.
+- **Code running as the same user** can forge the hook input, or read a ticket from a process
+  environment for the milliseconds it exists. It can also type into the user's own terminal: ZeroH
+  refuses a shell command that hands one of its slash commands to a program such as
+  `tmux send-keys`, but a script can hide it. A nested headless session is not the interactive
+  terminal, so a command given to it changes nothing. Per-turn tamper checks are planned for 1.1.x
+  (phase 51); they are absent from 1.1.0. Stop verifies signed receipts, which does not check forged
+  hook input.
 - **Hook time limits.** The watchdog answers 2 s before Claude Code's timeout, so a slow scan
   can return the configured pass notice or block answer. A separate hard exit one second after ZeroH's deadline terminates a stuck loader and emits its prepared answer if none was delivered. If the mode cannot be read, it uses pass. A native Node/V8 crash can bypass both timers; see the Windows known limitation.
 
@@ -252,17 +261,18 @@ session identity and writes nothing.
 
 Every event in `hooks/hooks.json` maps to package functions through this adapter:
 
-| Claude hook          | Package calls made by its adapter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SessionStart`       | Core: `loadConfig`, `loadSession`, `pruneCommitmentKeys`, `Vault`, `vaultRetention`, `readAllowRules`, `scanSessionContext`, `registeredProjectRoots`, `registerProjectRoot`, `pruneReceipts`, `updateSessionStatus`, `checkPluginIntegrity`, `zerohHome`. Shell analysis: `cleanupStaleRunFiles`, `loadKnownSecrets`, `usersKnownSecrets`. Local proxy: `checkSessionProxy`, `ensureDefaultProxy`, `repairDeadProxySetting`.                                                                                                                     |
-| `UserPromptSubmit`   | Core: `loadConfig`, `recordUnchecked`, `uncheckedNotice`, `addSent`, `updateSessionStatus`, `Vault`, `vaultProblem`, `zerohHome`, `detectEntropyWarnings`, session and token helpers, `applyDisclosurePolicy`, `ledgerFromDisclosureResult`, `markDisclosureResultCommitted`, grant helpers, `recordMaskedOutput`, `persistedEntries`, `handleManagementPrompt`, `isManagementPrompt`, `isUninstalled`. Shell analysis: `exactValueHits`, `loadKnownSecrets`, `scrub`. Local proxy: `baseUrlOverrideSource`, `checkSessionProxy`, `routeSession`. |
-| `PreToolUse`         | Core: `loadConfig`, unchecked-recording helpers, session helpers, `applyMasked`, `evaluateToolUse`, `mintedTokens`, `restoreForTool`, `summariseFindings`, `tokenMapLines`, `Vault`, `saveRestorably`, `recordDestinationCheck`, data-kind helpers, `claimUnmaskMcpSession`, `terminalCommand`, `TOKEN_RE` and transcript-file helpers. Shell analysis: destination/reference helpers, secret and allow-rule helpers, exit-status wrappers, late-binding preparation, settings-guard decisions and `shellOf`.                                     |
-| `PostToolUse`        | Core: `loadConfig`, PDF extraction helpers, `Vault`, `saveRestorably`, grant helpers, session-status helpers, report helpers, unchecked-recording helpers and token naming helpers. Shell analysis: `shellOf`, `deleteValuesFile`, `loadKnownSecrets`, `scrub`, `scrubDeep`.                                                                                                                                                                                                                                                                      |
-| `PostToolUseFailure` | Shell analysis: `deleteValuesFile`. The shared `tool-not-run` adapter only reads the hook event and removes that call's late-binding file.                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `PermissionDenied`   | Shell analysis: `deleteValuesFile`. It intentionally uses the same `tool-not-run` adapter and behavior as `PostToolUseFailure`.                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `MessageDisplay`     | Core: `containsToken`, `nameMentionedTokens`, `TOKEN_RE`, then lazily `loadConfig`, `Vault`, `saveQuietly`, `projectRootFromEnv`. The host's display-carry functions preserve streaming fragments and the adapter writes `displayContent`.                                                                                                                                                                                                                                                                                                        |
-| `Stop`               | Core: `loadConfig`, disclosure/ledger helpers, session helpers, grant-receipt helpers, report rendering and counts, `updateSessionStatus`, `signTurnSummary`, `takeDeferredNotices`, file-lock helpers and `Vault`. Shell analysis: `cleanupStaleRunFiles`.                                                                                                                                                                                                                                                                                       |
-| `SessionEnd`         | Core: `loadConfig`, `Vault`, `vaultRetention`, `removeCommitmentKey`. Local proxy: `endSessionRoute`.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Claude hook            | Package calls made by its adapter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SessionStart`         | Core: `loadConfig`, `loadSession`, `pruneCommitmentKeys`, `Vault`, `vaultRetention`, `readAllowRules`, `scanSessionContext`, `registeredProjectRoots`, `registerProjectRoot`, `pruneReceipts`, `updateSessionStatus`, `checkPluginIntegrity`, `zerohHome`. Shell analysis: `cleanupStaleRunFiles`, `loadKnownSecrets`, `usersKnownSecrets`. Local proxy: `checkSessionProxy`, `ensureDefaultProxy`, `repairDeadProxySetting`.                                                                                                                     |
+| `UserPromptSubmit`     | Core: `loadConfig`, `recordUnchecked`, `uncheckedNotice`, `addSent`, `updateSessionStatus`, `Vault`, `vaultProblem`, `zerohHome`, `detectEntropyWarnings`, session and token helpers, `applyDisclosurePolicy`, `ledgerFromDisclosureResult`, `markDisclosureResultCommitted`, grant helpers, `recordMaskedOutput`, `persistedEntries`, `handleManagementPrompt`, `isManagementPrompt`, `isUninstalled`. Shell analysis: `exactValueHits`, `loadKnownSecrets`, `scrub`. Local proxy: `baseUrlOverrideSource`, `checkSessionProxy`, `routeSession`. |
+| `PreToolUse`           | Core: `loadConfig`, unchecked-recording helpers, session helpers, `applyMasked`, `evaluateToolUse`, `mintedTokens`, `restoreForTool`, `summariseFindings`, `tokenMapLines`, `Vault`, `saveRestorably`, `recordDestinationCheck`, data-kind helpers, `claimUnmaskMcpSession`, `terminalCommand`, `TOKEN_RE` and transcript-file helpers. Shell analysis: destination/reference helpers, secret and allow-rule helpers, exit-status wrappers, late-binding preparation, settings-guard decisions and `shellOf`.                                     |
+| `PreSkillShellCommand` | Core: `handleTypedCommand`, which checks the event and calls `applyManagement`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `PostToolUse`          | Core: `loadConfig`, PDF extraction helpers, `Vault`, `saveRestorably`, grant helpers, session-status helpers, report helpers, unchecked-recording helpers and token naming helpers. Shell analysis: `shellOf`, `deleteValuesFile`, `loadKnownSecrets`, `scrub`, `scrubDeep`.                                                                                                                                                                                                                                                                      |
+| `PostToolUseFailure`   | Shell analysis: `deleteValuesFile`. The shared `tool-not-run` adapter only reads the hook event and removes that call's late-binding file.                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `PermissionDenied`     | Shell analysis: `deleteValuesFile`. It intentionally uses the same `tool-not-run` adapter and behavior as `PostToolUseFailure`.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `MessageDisplay`       | Core: `containsToken`, `nameMentionedTokens`, `TOKEN_RE`, then lazily `loadConfig`, `Vault`, `saveQuietly`, `projectRootFromEnv`. The host's display-carry functions preserve streaming fragments and the adapter writes `displayContent`.                                                                                                                                                                                                                                                                                                        |
+| `Stop`                 | Core: `loadConfig`, disclosure/ledger helpers, session helpers, grant-receipt helpers, report rendering and counts, `updateSessionStatus`, `signTurnSummary`, `takeDeferredNotices`, file-lock helpers and `Vault`. Shell analysis: `cleanupStaleRunFiles`.                                                                                                                                                                                                                                                                                       |
+| `SessionEnd`           | Core: `loadConfig`, `Vault`, `vaultRetention`, `removeCommitmentKey`. Local proxy: `endSessionRoute`.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ## Hook lifecycle
 
@@ -277,6 +287,7 @@ the loader lets the event through with a "not protected" line.
 | `SessionStart`                           | Removes stale run files, opens the local session, loads known values into the vault, checks the signed allow list, scans `CLAUDE.md`, imports, and memory, and gives Claude token-handling instructions.                                                                                                                     |
 | `UserPromptSubmit`                       | Applies the disclosure policy and creates the turn ledger. When the daemon confirms that this session's requests pass through the proxy, the proxy is the masking boundary and the prompt goes on; otherwise a sensitive prompt is sent with a notice (pass) or blocked with a masked copy offered for resubmission (block). |
 | `PreToolUse`                             | Applies the settings and sensitive-file guards before loading configuration, passes background shells and Monitor without the proxy with a notice, checks tool input policy, restores known tokens, enforces destinations, late-binds Bash or PowerShell values, and adds the exit-status wrapper.                           |
+| `PreSkillShellCommand`                   | Applies a ZeroH management command the user typed and stops it before its `!` block runs. Every other command passes unchanged.                                                                                                                                                                                              |
 | `PostToolUse`                            | Deletes any values file for the tool call (best effort), handles PDF, image, and notebook responses, and recursively masks strings in other tool output. An error, and output over 1 MB, pass the output with a notice (pass) or replace it with a notice in the tool's own shape (block).                                   |
 | `PostToolUseFailure`, `PermissionDenied` | For Bash and PowerShell: deletes the values file of a command that failed, was interrupted, or was refused by auto mode.                                                                                                                                                                                                     |
 | `MessageDisplay`                         | Replaces known tokens in display deltas with vault values unless `ZEROH_DISPLAY_REAL_VALUES=0`. It does not change the stored assistant message; a vault error leaves tokens visible.                                                                                                                                        |
@@ -458,8 +469,9 @@ existing value.
 
 ## Destination enforcement
 
-Destination enforcement reads the complete restored tool input, without the file paths of local
-file tools. A network command's operands are destinations whatever they look like (the shell
+Destination enforcement reads the complete restored tool input. Local file tools (Read, Edit,
+MultiEdit, Write, NotebookEdit, Grep and Glob) send nothing anywhere, so a host written in a file is
+not a destination; a command that later runs the file is judged when it runs. A network command's operands are destinations whatever they look like (the shell
 reader below). Elsewhere a host counts only where its spelling makes it one: a URL
 (`https://host/…`, `//host/…`), `user@host`, `host:port` or `[v6]:port`, and PowerShell `-Uri`
 values. A bare dotted word or address anywhere else is a field, a setting, a file or a name,
@@ -497,9 +509,9 @@ a program (tar's `host:path` archive and `-I`, `rg --pre`, `sort --compress-prog
 `less +…`, a UNC path) make the command uncertain; in PowerShell a UNC path's host is checked as
 a destination.
 
-### Destination policy (planned for 1.1.3)
+### Destination policy (planned for 1.1.4)
 
-**This entire section is a design for 1.1.3, not shipped behavior.** Versions 1.1.0, 1.1.1 and 1.1.2 keep the
+**This entire section is a design for 1.1.4, not shipped behavior.** Versions 1.1.0 to 1.1.3 keep the
 1.0.5 destination analyzer. Phase 43 adds test assets only; its parsers are not used by the
 runtime. Phase 44 will implement the design in `internal/destination-policy-2026-10-03.md`.
 The registry, `programEffects()`, parser selection, `ipaddr.js` evaluator, sandbox strict mode
@@ -521,7 +533,7 @@ The intended design is:
   pre-existing domain grants and managed overrides are reported, and the status line shows the
   effective host ceiling) rather than trusting what it wrote, and is unavailable on native
   Windows, where it says so. Claude Code's credential masks (sentinel injection with TLS
-  termination) are deferred beyond the initial 1.1.3 strict mode. The late-binding values files move out of
+  termination) are deferred beyond the initial 1.1.4 strict mode. The late-binding values files move out of
   `ZEROH_HOME` into a sibling run directory (`ZEROH_RUN_HOME`) so the sandbox can deny every
   write to ZeroH's state while the command still sources and deletes its own values file.
 - **One program registry.** A declarative table per program (option arity and spellings, config

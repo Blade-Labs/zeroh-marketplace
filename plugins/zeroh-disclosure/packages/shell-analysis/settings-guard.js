@@ -11,6 +11,7 @@ export {
   deniesUserOnlyCommand,
   deniesZeroHSettings,
   isZeroHSettingsPath,
+  rememberPathLookups,
   textReferencesZeroHSettings,
 } from './guard/protected-paths.js';
 export {

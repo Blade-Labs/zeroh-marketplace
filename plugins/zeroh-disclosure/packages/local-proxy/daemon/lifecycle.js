@@ -565,6 +565,20 @@ try {
   throw error;
 }
 loadedAt = statSync(configPath).mtimeMs;
+// `config` follows proxy.json, which names another port once a new daemon
+// replaced this one there (this one answered too late). Superseded, it still
+// masks for the sessions on its port, but the settings entries, the login
+// item and the other cleanup belong to the daemon proxy.json names.
+const boundPort = Number(config.port);
+const superseded = () => !retired && Number(config.port) !== boundPort;
+
+function leaveWhenSupersededAndIdle() {
+  if (!superseded() || Date.now() - lastRequestAt < RETIRED_IDLE_MS) return;
+  server.getConnections((error, open) => {
+    if (!error && open === 0 && superseded())
+      stop('replaced by a daemon on another port and idle; exiting');
+  });
+}
 // The status line checks this pid is alive (lib/statusline.js proxyAlive).
 const pidFile = path.join(paths.directory, 'daemon.pid');
 try {
@@ -618,6 +632,7 @@ const homeTimer = setInterval(() => {
   }
   if (currentConfig()) {
     refreshLiveInstalls();
+    leaveWhenSupersededAndIdle();
     return;
   }
   if (lost === 'replaced') {
@@ -636,7 +651,7 @@ homeTimer.unref();
 // Once a minute (not at start: SessionStart holds the lock while it waits
 // for this daemon): prune routes and check whether the plugin is gone.
 async function lifecycleCheck() {
-  if (retired) return;
+  if (retired || superseded()) return;
   try {
     pruneRoutes(paths);
     const result = await evaluateOrphanCleanup({
@@ -678,6 +693,9 @@ setInterval(lifecycleCheck, 60_000).unref();
 // without a live session come out (see restoreSettings); the next start
 // writes them back.
 for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) {
-  // A retired daemon's entries are already out.
-  process.on(signal, () => stop(`${signal}; exiting`, { restore: !retired }));
+  // A retired daemon's entries are already out; a superseded one has none.
+  process.on(signal, () => {
+    if (!retired) currentConfig();
+    stop(`${signal}; exiting`, { restore: !retired && !superseded() });
+  });
 }

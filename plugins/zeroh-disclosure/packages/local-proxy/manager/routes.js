@@ -19,12 +19,10 @@ import { loopbackPort } from '../loopback.js';
 import { writeProxyDiagnostic } from '../proxy-report.js';
 import {
   installFor,
-  markSessionDown,
   proxyPaths,
   readProxyConfig,
   reconcileInstallUpstreams,
   refreshSessionRoute,
-  sessionDownNotice,
   withProxyLock,
   writeProxyConfig,
 } from '../proxy-state.js';
@@ -34,6 +32,7 @@ import {
   PROXY_DOWN_MESSAGE,
   SETTINGS_APPLY_WAIT_MS,
   delay,
+  portInUse,
   probeProxy,
   providerBypassesProxy,
   proxyDisabled,
@@ -399,10 +398,19 @@ async function recoverSessionProxy({
 
   started = Date.now();
   let repair = null;
-  try {
-    repair = await repairDeadProxySetting({ env });
-  } catch (error) {
-    repair = { repaired: false, code: error?.code || 'repair-failed' };
+  // The settings can name another port than this session started with. If
+  // that port is open, its proxy answers too late but is not dead, and the
+  // address stays: Claude Code applies a changed settings file to running
+  // sessions, which would then go past the proxy, unmasked.
+  const settingsPort = loopbackPort(current);
+  if (settingsPort && (await portInUse(settingsPort))) {
+    repair = { repaired: false, code: 'port-open' };
+  } else {
+    try {
+      repair = await repairDeadProxySetting({ env });
+    } catch (error) {
+      repair = { repaired: false, code: error?.code || 'repair-failed' };
+    }
   }
   steps.push({
     step: 'settings-repair',
@@ -419,16 +427,6 @@ async function recoverSessionProxy({
     baseUrl: base,
     proxy: { port: loopbackPort(base), daemonAnswers: false },
   });
-  try {
-    markSessionDown(
-      proxyPaths(env),
-      sessionId || 'default',
-      { at: new Date().toISOString(), report },
-      { root, pluginDir: pluginRoot },
-    );
-  } catch {
-    // The notice is repeated rather than lost.
-  }
   return { state: 'down', steps, report, repaired: Boolean(repair?.repaired) };
 }
 
@@ -437,7 +435,9 @@ async function recoverSessionProxy({
 // ten times; instead the guard restarts the proxy within a short budget, and
 // if this session's URL still does not answer it repairs the settings file,
 // writes a local diagnostic report and stops the prompt with a plain restart
-// message. Typed text is never sent unmasked on any of these paths.
+// message. Every later prompt tries again, so a proxy that comes back (or a
+// machine that is no longer overloaded) ends the stop by itself. Typed text is
+// never sent unmasked on any of these paths.
 export async function checkSessionProxy({
   env = process.env,
   sessionId = null,
@@ -468,16 +468,6 @@ export async function checkSessionProxy({
       state: 'turned-off',
       message:
         'ZeroH Disclosure: you turned the local proxy off, but this Claude Code session still points at it, so your prompt was not sent. Start a new Claude Code session to continue without it, or run `/zeroh-disclosure:proxy on` to turn it back on.',
-    };
-  }
-  const earlier = sessionDownNotice(proxyPaths(env), sessionId || 'default');
-  if (earlier) {
-    // Told once already: no second restart attempt, just the reminder.
-    return {
-      block: true,
-      state: 'down',
-      report: earlier.report || null,
-      message: `ZeroH Disclosure: ${PROXY_DOWN_MESSAGE} Your prompt was not sent.`,
     };
   }
   const recovery = await recoverSessionProxy({

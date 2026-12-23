@@ -17,6 +17,10 @@ export const START_TIMEOUT_MS = 20_000;
 // A prompt waits at most this long for a proxy restart (D-10).
 export const PROMPT_RESTART_BUDGET_MS = 3_000;
 const HEALTH_TIMEOUT_MS = 800;
+// A daemon on an overloaded machine answers late. Before one is taken for
+// dead (and replaced on another port) it gets this long; a closed port or
+// another program still answers at once.
+export const SLOW_HEALTH_TIMEOUT_MS = 3_000;
 // A daemon whose home was deleted or replaced leaves its port within this.
 export const PORT_RELEASE_WAIT_MS = 2_500;
 // A running Claude Code session re-reads a settings file that changes and
@@ -105,7 +109,7 @@ function request({
 // the key is one of its installs, and for a session how it routes it.
 export async function probeProxy(
   url,
-  { controlToken = null, sessionId = null } = {},
+  { controlToken = null, sessionId = null, timeoutMs } = {},
 ) {
   let parsed;
   try {
@@ -122,6 +126,7 @@ export async function probeProxy(
         ...(nonce ? { 'x-zeroh-nonce': nonce } : {}),
         ...(sessionId ? { 'x-claude-code-session-id': sessionId } : {}),
       },
+      timeoutMs,
     });
     if (response.statusCode !== 200) return null;
     const body = JSON.parse(response.body);

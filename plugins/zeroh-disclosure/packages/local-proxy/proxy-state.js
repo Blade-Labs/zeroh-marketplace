@@ -11,8 +11,7 @@
 //   proxy/routes/<sid>.json  one per Claude session, refreshed by every hook:
 //                            the project root, the settings file it belongs
 //                            to (install), the opt-out, whether the daemon
-//                            has seen its traffic, whether it ended, and the
-//                            notice that its proxy is down.
+//                            has seen its traffic and whether it ended.
 //   proxy/manager.lock       serialises the writers of proxy.json.
 //   bin/zeroh-disclosure-proxy/  the copy of lib/ the daemon runs from, so a
 //                            plugin update or removal never pulls code from
@@ -224,7 +223,6 @@ export function writeRoute(
     pluginDir,
     install = null,
     optOut = false,
-    down = null,
     seen = null,
     ended = null,
   },
@@ -237,7 +235,6 @@ export function writeRoute(
     ...(install ? { install } : {}),
     optOut: Boolean(optOut),
     at: new Date().toISOString(),
-    ...(down ? { down } : {}),
     ...(seen ? { seen } : {}),
     ...(ended ? { ended } : {}),
   });
@@ -304,26 +301,9 @@ export function refreshSessionRoute({
     pluginDir,
     install,
     optOut,
-    down: current?.sessionId === String(sessionId) ? current.down : null,
     seen: current?.sessionId === String(sessionId) ? current.seen : null,
   });
   return true;
-}
-
-// The notice that this session's proxy is down (D-10), kept on its route.
-export function sessionDownNotice(paths, sessionId) {
-  const route = readJsonOr(routePath(paths, sessionId));
-  return route?.sessionId === String(sessionId) ? route.down || null : null;
-}
-
-export function markSessionDown(paths, sessionId, down, fallback) {
-  const route = readJsonOr(routePath(paths, sessionId));
-  writeRoute(paths, {
-    ...fallback,
-    ...(route?.sessionId === String(sessionId) ? route : {}),
-    sessionId,
-    down,
-  });
 }
 
 function eachRoute(paths, visit) {

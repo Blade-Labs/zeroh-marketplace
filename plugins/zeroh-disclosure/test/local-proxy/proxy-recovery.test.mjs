@@ -8,6 +8,7 @@
 // machine's real Claude settings, login items or proxy.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import {
   existsSync,
@@ -33,7 +34,13 @@ import {
   formatProxyReport,
   writeProxyDiagnostic,
 } from '../../packages/local-proxy/proxy-report.js';
-import { proxyPaths } from '../../packages/local-proxy/proxy-state.js';
+import { freePort } from '../../packages/local-proxy/manager/probe.js';
+import {
+  endSessionRoute,
+  proxyPaths,
+  readProxyConfig,
+  writeProxyConfig,
+} from '../../packages/local-proxy/proxy-state.js';
 import { createServiceManager } from '../../packages/local-proxy/service-manager.js';
 import {
   fakeUpstream,
@@ -160,7 +167,7 @@ test('a dead proxy is restarted within the budget, else the prompt is stopped fa
   assert.ok(Date.now() - started < 6_000, `took ${Date.now() - started} ms`);
   assert.equal(down.block, true);
   assert.match(down.message, /isn't running/u);
-  assert.match(down.message, /Restart Claude Code/u);
+  assert.match(down.message, /restart Claude Code/u);
   assert.match(down.message, /typed secrets are stopped, not sent/u);
   assert.ok(down.report && existsSync(down.report));
   if (process.platform !== 'win32') {
@@ -172,19 +179,19 @@ test('a dead proxy is restarted within the budget, else the prompt is stopped fa
     gateway.url,
   );
 
-  // Told once: later prompts get the reminder without another restart try.
-  const remindedAt = Date.now();
-  const reminder = await checkSessionProxy({
+  // Still down: stopped again, and as fast.
+  const againAt = Date.now();
+  const still = await checkSessionProxy({
     env: pinned,
     sessionId: 'ZEROHFAKE-dead',
     root: isolated.root,
     pluginRoot: PLUGIN,
   });
-  assert.ok(Date.now() - remindedAt < 1_500);
-  assert.equal(reminder.block, true);
-  assert.match(reminder.message, /Restart Claude Code/u);
+  assert.ok(Date.now() - againAt < 6_000);
+  assert.equal(still.block, true);
 
-  // The prompt hook stops the prompt (exit 2) with the message.
+  // The prompt hook stops the prompt (exit 2) with the message, in time even
+  // though the port's holder accepts and never answers (spawnSync blocks it).
   const hook = spawnSync(
     process.execPath,
     [path.join(PLUGIN, 'hooks', 'run.js'), 'user-prompt-submit'],
@@ -200,7 +207,147 @@ test('a dead proxy is restarted within the budget, else the prompt is stopped fa
     },
   );
   assert.equal(hook.status, 2, hook.stderr);
-  assert.match(hook.stderr, /Restart Claude Code/u);
+  assert.match(hook.stderr, /restart Claude Code/u);
+
+  // Once a start is possible again, the same session goes on by itself.
+  const recovered = await check();
+  assert.equal(recovered.block, false);
+});
+
+// A daemon frozen for a moment stands for one on an overloaded machine.
+test(
+  'a daemon that answers late is reused: no second daemon, no blocked prompt',
+  { skip: process.platform === 'win32' },
+  async (t) => {
+    const isolated = isolatedEnvironment('proxy-slow');
+    writeFileSync(isolated.settings, '{}\n');
+    const options = {
+      env: isolated.env,
+      root: isolated.root,
+      pluginRoot: PLUGIN,
+      sessionId: 'ZEROHFAKE-slow',
+    };
+    t.after(async () => stopDefaultProxy({ env: isolated.env }));
+    const first = await ensureDefaultProxy(options);
+    const whileFrozen = async (action) => {
+      process.kill(first.pid, 'SIGSTOP');
+      const thaw = setTimeout(() => process.kill(first.pid, 'SIGCONT'), 2_600);
+      try {
+        return await action();
+      } finally {
+        clearTimeout(thaw);
+        process.kill(first.pid, 'SIGCONT');
+      }
+    };
+    const again = await whileFrozen(() => ensureDefaultProxy(options));
+    assert.equal(again.pid, first.pid);
+    assert.equal(again.proxyUrl, first.proxyUrl);
+    const prompt = await whileFrozen(() =>
+      checkSessionProxy({
+        ...options,
+        env: { ...isolated.env, ANTHROPIC_BASE_URL: first.proxyUrl },
+      }),
+    );
+    assert.equal(prompt.block, false);
+    assert.equal((await probeProxy(first.proxyUrl))?.pid, first.pid);
+
+    // Silent for longer than a prompt may wait: the prompt is stopped, but
+    // the address stays, so no running session goes past the proxy.
+    const guard = (url = first.proxyUrl) =>
+      checkSessionProxy({
+        ...options,
+        env: { ...isolated.env, ANTHROPIC_BASE_URL: url },
+      });
+    // An older session can still name a replaced daemon that has left.
+    const left = new URL(first.proxyUrl);
+    left.port = String(await freePort());
+    process.kill(first.pid, 'SIGSTOP');
+    try {
+      assert.equal((await guard()).block, true);
+      assert.equal((await guard(left.href)).block, true);
+    } finally {
+      process.kill(first.pid, 'SIGCONT');
+    }
+    assert.equal(settingsDoc(isolated).env.ANTHROPIC_BASE_URL, first.proxyUrl);
+    assert.equal((await guard()).block, false);
+  },
+);
+
+// proxy.json moves to a free port, as after a start that found the old daemon
+// silent; the next start runs there.
+async function replaceDaemon(options) {
+  const paths = proxyPaths(options.env);
+  const config = readProxyConfig(paths);
+  config.port = await freePort();
+  writeProxyConfig(paths, config);
+  return ensureDefaultProxy(options);
+}
+
+test('a replaced daemon keeps masking and leaves once idle', async (t) => {
+  const isolated = isolatedEnvironment('proxy-superseded');
+  const upstream = await fakeUpstream();
+  t.after(() => upstream.close());
+  writeFileSync(
+    isolated.settings,
+    `${JSON.stringify({ env: { ANTHROPIC_BASE_URL: upstream.url } })}\n`,
+  );
+  const env = { ...isolated.env, ZEROH_RETIRED_IDLE_MS: '4000' };
+  const options = {
+    env,
+    root: isolated.root,
+    pluginRoot: PLUGIN,
+    sessionId: 'ZEROHFAKE-superseded',
+  };
+  t.after(async () => stopDefaultProxy({ env }));
+  const first = await ensureDefaultProxy(options);
+  t.after(() => {
+    if (alive(first.pid)) process.kill(first.pid, 'SIGKILL');
+  });
+  const second = await replaceDaemon(options);
+  assert.notEqual(second.pid, first.pid);
+
+  // First seen after it was replaced.
+  const value = `ZEROHFAKE-${randomBytes(12).toString('hex')}`;
+  writeFileSync(path.join(isolated.root, '.env'), `NEW_KEY=${value}\n`);
+  const response = await fetch(`${first.proxyUrl}/v1/messages`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-claude-code-session-id': options.sessionId,
+      connection: 'close',
+    },
+    body: JSON.stringify({ messages: [{ role: 'user', content: value }] }),
+  });
+  await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(!upstream.seen.at(-1).body.includes(value));
+
+  assert.ok(
+    await until(() => !alive(first.pid), { timeoutMs: 12_000, stepMs: 200 }),
+    'the replaced daemon stayed',
+  );
+  assert.equal((await probeProxy(second.proxyUrl))?.pid, second.pid);
+});
+
+test('stopping a replaced daemon leaves the settings of the new one alone', async (t) => {
+  const isolated = isolatedEnvironment('proxy-superseded-stop');
+  writeFileSync(isolated.settings, '{}\n');
+  const options = {
+    env: isolated.env,
+    root: isolated.root,
+    pluginRoot: PLUGIN,
+    sessionId: 'ZEROHFAKE-superseded-stop',
+  };
+  t.after(async () => stopDefaultProxy({ env: isolated.env }));
+  const first = await ensureDefaultProxy(options);
+  const second = await replaceDaemon(options);
+  // The first daemon re-reads proxy.json every two seconds. With a live
+  // session no daemon takes the address out.
+  await new Promise((resolve) => setTimeout(resolve, 2_500));
+  endSessionRoute({ env: isolated.env, sessionId: options.sessionId });
+  process.kill(first.pid, 'SIGTERM');
+  assert.ok(await until(() => !alive(first.pid)));
+  assert.equal(settingsDoc(isolated).env?.ANTHROPIC_BASE_URL, second.proxyUrl);
 });
 
 // P-1: `rm -rf ~/.zeroh` while the proxy runs.

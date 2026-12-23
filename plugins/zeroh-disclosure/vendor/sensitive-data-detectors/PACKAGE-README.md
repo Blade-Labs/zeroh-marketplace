@@ -102,16 +102,31 @@ International phone numbers (`+44 …`) are found with any region.
   secret-named key stops at `, ; ) { }`, so `DB_PASSWORD=hunter2,x9!` masks only `hunter2` and
   `DB_PASSWORD=p4ss,w0rd!` masks nothing. Quoted values are masked whole. Whole-value reading
   of assignments, by the format the text comes from, is planned for 1.1.
-- **References are values.** Whether `$VAR`, `${VAR:-x}`, `$env:VAR`, `%VAR%`, `{{ x }}` or
-  `${{ secrets.X }}` is expanded depends on which interpreter reads the text, which a detector
-  cannot know; each exemption tried before 1.0.0 let a literal password through somewhere. So
-  the detector judges no references: next to a secret-named key, in a URL password, in a
-  connection string and in `curl -u`, a reference is masked like any value (in place, and
-  restorable). Only upstream's own per-rule allowlists apply. gitleaks' global allowlist is not
-  imported (planned for 1.1, with a channel-aware reading). Code expressions and format verbs
-  after a key (`process.env.X`, `os.environ["X"]`, `%s`, `{name}`) are still not values.
-  `test/rc2-gate.test.mjs` requires everything 1.0.0-rc.2 masked in its fixtures to stay
-  masked, with no exceptions.
+- **Quoted and mixed references are values.** Whether `$VAR`, `${VAR:-x}`, `$env:VAR`, `%VAR%`,
+  `{{ x }}` or `${{ secrets.X }}` is expanded depends on which interpreter reads the text, which a
+  detector cannot know; each exemption tried before 1.0.0 let a literal password through
+  somewhere. So a quoted reference, a reference with text around it (`$X-hunter2x`,
+  `%X%hunter2x`), a literal operand (`${X:-hunter2x}`), `$(…)` and a template are masked like
+  any value (in place, and restorable), next to a secret-named key, in a URL password, in a
+  connection string and in `curl -u`. Only upstream's own per-rule allowlists apply. gitleaks'
+  global allowlist is not imported (planned for 1.1, with a channel-aware reading). Code
+  expressions and format verbs after a key (`process.env.X`, `os.environ["X"]`, `%s`,
+  `{name}`) are still not values. `test/rc2-gate.test.mjs` requires everything 1.0.0-rc.2
+  masked in its fixtures to stay masked, with no exceptions.
+- **A whole unquoted environment reference is a name, not a value** (owner ruling, 11 Dec
+  2026). After a secret-named key or `Password=`, an unquoted value that is only `$NAME`,
+  `${NAME}`, `%NAME%`, `$env:Name`, `${env:Name}` or `$1`–`$9`, with NAME read as an
+  environment-variable name (one word of 1 to 12 letters, or at most 64 characters of words
+  joined by underscores, each word at most 15 letters with up to three trailing digits or, after
+  the first, 1 to 3 digits alone, with at least two words holding letters and one of them 2 or
+  more letters alone; upper case after `$` and `%`), and that ends at white space, `;` or the
+  end of the text (on a config line such as `key: …` or `KEY=…`, and in the config channel,
+  only at the end of the line or before a ` #` comment), is not detected; nor is `${NAME:-…}` whose operand is empty, `$NAME`,
+  `${NAME}` or a documentation placeholder (one level: `${A:-${B:-…}}` is a value), nor an unquoted documentation placeholder (`<your-password>`). `$Tr0ub4dor9`, `$hunter2`, `$HUNTER_2`, `$ADMIN_123`, `$PASS1_WORD2`,
+  `$HUNTER2`, `$K7QX9ZP2`, `$NAME-x`, `$NAME"x"`, `${NAME:-literal}`, `${NAME:-%X%}` and every
+  quoted reference are still values
+  (`isPlainVariableReference` in `src/documentation-placeholder.js`,
+  `test/variable-reference.test.mjs`); the rc.2 gate still holds.
 - **Entropy warnings** (separate function): long random-looking values with nothing naming them.
 
 ### Personal data

@@ -56,7 +56,7 @@ const INVENTORY = {
   ],
   'management-request': [
     'protection',
-    "ZeroH's own management command with no matching request; ordinary prompts never",
+    "ZeroH's own allow list or finished-uninstall dry run, answered on the spot; ordinary prompts never",
   ],
   // --- block-mode: opt-in only.
   'background-no-proxy': ['block-mode', 'D-22'],

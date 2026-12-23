@@ -3,40 +3,32 @@
 import { isUninstalled } from '../uninstall-marker.js';
 import { PUBLIC_PLUGIN_ID } from '../product.js';
 import {
-  claimPending,
   DONE_LINE,
   parseSlashPrompt,
   runAsUser,
   slashFor,
-  slashToCli,
 } from './authority.js';
 import { startDetachedRemoval } from './removal.js';
 
-// True when the typed prompt is one of ZeroH's own (namespaced) management
-// slash commands. Never throws.
+// The commands that are the way out when the proxy is dead, so
+// UserPromptSubmit lets them through before it checks the proxy. The whole
+// prompt must be one of these: any other text in it could hold a secret, and
+// goes through the normal check.
+const WAY_OUT_RE =
+  /^\/zeroh-disclosure:(?:proxy (?:on|off)|doctor --fix|uninstall(?: --delete-receipts)?|settings uncertain (?:pass|block)|settings statusline (?:on|off))$/u;
+
 export function isManagementPrompt(prompt) {
-  try {
-    const slash = parseSlashPrompt(prompt);
-    return Boolean(
-      slash?.namespaced &&
-      (slashToCli(slash.name, slash.args) ||
-        (slash.name === 'allow' && slash.args.length === 0)),
-    );
-  } catch {
-    return false;
-  }
+  return WAY_OUT_RE.test(String(prompt).trim());
 }
 
-// For a typed prompt that is one of the management slash commands: applies
-// it when its `!` block recorded the same request in this session, and
-// returns the message to show; null for any other prompt.
+// The typed prompts UserPromptSubmit answers itself, since they change
+// nothing: the allow list, and a dry run after a finished uninstall. Null for
+// any other prompt.
 export function handleManagementPrompt({
   prompt,
   sessionId,
   cwd,
   env = process.env,
-  // lib/hook-io.js markSideEffect: a timeout mid-change then says so.
-  markSideEffect = () => {},
 }) {
   const slash = parseSlashPrompt(prompt);
   if (!slash) return null;
@@ -75,18 +67,19 @@ export function handleManagementPrompt({
         'Nothing changed: ZeroH is already removed. The dry run has no remaining local cleanup to show.',
     };
   }
-  const argv = slashToCli(slash.name, slash.args);
-  if (!argv) return null;
-  const pending = claimPending({ argv, sessionId, env });
-  if (!pending) {
-    // The short form may be another plugin's or a built-in command: only
-    // ZeroH's own namespaced command is answered here.
-    if (!slash.namespaced) return null;
-    return {
-      applied: false,
-      message: `Nothing changed: ZeroH found no matching request for ${slashFor(argv)} (it expires after a minute, and must be typed exactly as the command received it). Type it again.`,
-    };
-  }
+  return null;
+}
+
+// Makes the change `argv` names on the authority of the user who typed it
+// (typed-command.js is the only caller), and returns what to show.
+export function applyManagement({
+  argv,
+  sessionId,
+  cwd,
+  env = process.env,
+  // lib/hook-io.js markSideEffect: a timeout mid-change then says so.
+  markSideEffect = () => {},
+}) {
   markSideEffect(`running ${slashFor(argv)}`);
   if (argv[0] === 'uninstall') {
     let log;
@@ -131,8 +124,8 @@ export function handleManagementPrompt({
   }
   const applied =
     run.status === 0 && !/^(?:Nothing changed|Cancelled)/u.test(run.output);
-  // Claude Code shows this under "operation blocked by hook": the command
-  // ran here and is not sent to the model, so the first line says it is done.
+  // Claude Code shows this after "Operation stopped by hook:", so the first
+  // line says it is done.
   return {
     applied,
     message: applied

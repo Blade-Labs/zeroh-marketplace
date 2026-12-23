@@ -125,9 +125,11 @@ function insideCliFolderOnly(word, { directories, protectedFrom }, run, opts) {
     (directory) =>
       !protectedFrom(directory, word) ||
       // A folder reached through a link is compared by where it really is.
-      wordPaths(word, [realpathWherePossible(directory, pathImpl)], opts).every(
-        (file) => versions.some((version) => holds(version, file, opts)),
-      ),
+      wordPaths(
+        word,
+        [realpathWherePossible(pathImpl.resolve(directory), pathImpl)],
+        opts,
+      ).every((file) => versions.some((version) => holds(version, file, opts))),
   );
 }
 

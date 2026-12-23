@@ -2,19 +2,16 @@
 
 export {
   DONE_LINE,
-  PENDING_TTL_MS,
   TICKET_ENV,
   TICKET_TTL_MS,
   authzDir,
   canonicalArgv,
-  claimPending,
   insideClaudeCode,
   managementAction,
   mintTicket,
   openTerminal,
   parseSlashPrompt,
   processAncestry,
-  recordPending,
   requireUserAuthority,
   runAsUser,
   slashFor,
@@ -31,6 +28,7 @@ export {
   stopRemovalHeartbeat,
 } from './user-authority/removal.js';
 export {
+  applyManagement,
   handleManagementPrompt,
   isManagementPrompt,
 } from './user-authority/remaining-steps.js';

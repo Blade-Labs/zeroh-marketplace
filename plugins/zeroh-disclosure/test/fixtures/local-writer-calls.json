@@ -51,7 +51,7 @@
   ],
   "packages/local-proxy/proxy-state.js": [
     "writePrivateJson(paths.config, config)",
-    "writePrivateJson(routePath(paths, sessionId), { version: 3, sessionId: String(sessionId), pluginDir: path.resolve(pluginDir), root: path.resolve(root), ...(install ? { install } : {}), optOut: Boolean(optOut), at: new Date().toISOString(), ...(down ? { down } : {}), ...(seen ? { seen } : {}), ...(ended ? { ended } : {}), })"
+    "writePrivateJson(routePath(paths, sessionId), { version: 3, sessionId: String(sessionId), pluginDir: path.resolve(pluginDir), root: path.resolve(root), ...(install ? { install } : {}), optOut: Boolean(optOut), at: new Date().toISOString(), ...(seen ? { seen } : {}), ...(ended ? { ended } : {}), })"
   ],
   "packages/local-proxy/service-manager.js": [
     "writePrivateFile(definition, launchAgentDefinition(command))",

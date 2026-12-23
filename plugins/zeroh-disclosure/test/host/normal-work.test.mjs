@@ -352,25 +352,43 @@ test('the code corpus has no finding in any profile', () => {
   }
 });
 
-// A bare reference after a secret-named key (`api_key: $API_KEY` in a
-// template) is a value to the detector: whether it is expanded depends on
-// the program that reads the file, which the detector can't know (1.0.0
-// detector-exceptions redesign). It is masked in what the model reads,
-// restorably; the key-name rules never rewrite what the model writes.
-test('a bare reference after a secret key is masked in output, and not rewritten on the way in', () => {
-  const content = 'db:\n  api_key: $API_KEY\n';
-  assert.deepEqual(
-    detectSensitiveData(content, { profile: 'tool' }).map((f) =>
-      content.slice(f.start, f.end),
-    ),
-    ['$API_KEY'],
-  );
-  assert.deepEqual(
-    detectSensitiveData(content, { profile: 'secrets' })
-      .filter((f) => !f.generic)
-      .map((f) => content.slice(f.start, f.end)),
-    [],
-  );
+// A whole, unquoted environment-variable reference after a secret-named key
+// (`api_key: $API_KEY` in a template) is a name, not a secret, as in the
+// shared detector (isPlainVariableReference): it is neither masked in what
+// the model reads nor rewritten on the way in. The 1.0 rule "references are
+// values" now covers only quoted references and names that do not read as an
+// environment variable (mixed case, a digit inside a word): those are still
+// masked in output, restorably, and the key-name rules never rewrite what the
+// model writes.
+test('a whole unquoted reference after a secret key is a name; a quoted or mixed-case one is masked in output, and none is rewritten on the way in', () => {
+  // Still-detected cases are assembled from parts, so the release secret
+  // scan of this file does not see a secret key beside a value; `D` is a
+  // dollar sign.
+  const FIELD = 'api' + '_key';
+  const D = '$';
+  const QUOTED = D + 'STRIPE_' + 'SECRET';
+  const MIXED = D + 'Tr0ub' + '4dor9';
+  for (const [content, masked] of [
+    ['db:\n  api_key: $API_KEY\n', []],
+    ['db:\n  api_key: ${API_KEY}\n', []],
+    ['db:\n  ' + FIELD + ': "' + QUOTED + '"\n', [QUOTED]],
+    ['db:\n  ' + FIELD + ': ' + MIXED + '\n', [MIXED]],
+  ]) {
+    assert.deepEqual(
+      detectSensitiveData(content, { profile: 'tool' }).map((f) =>
+        content.slice(f.start, f.end),
+      ),
+      masked,
+      content,
+    );
+    assert.deepEqual(
+      detectSensitiveData(content, { profile: 'secrets' })
+        .filter((f) => !f.generic)
+        .map((f) => content.slice(f.start, f.end)),
+      [],
+      content,
+    );
+  }
 });
 
 test('the code corpus passes Read unchanged and is not rewritten or denied on the way in', () => {

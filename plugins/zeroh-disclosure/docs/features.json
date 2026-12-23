@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "platforms": [
     "claude-code",
     "codex",
@@ -1838,7 +1838,7 @@
     {
       "id": "detect.keys-gitleaks",
       "area": "detection",
-      "description": "221 key-format rules from gitleaks v8.30.1: 214 for a named provider's keys and 7 generic ones (API keys, private keys, JWTs, curl credentials, Kubernetes secrets). A variable reference (`$KEY`, `${KEY}`, `$env:KEY`, `%KEY%`, `${{ secrets.KEY }}`) is masked like a value, since whether it is expanded depends on the program that reads it; in a Bash or PowerShell command, a value that is only variable references is not stopped as a raw secret (it runs with a \"not protected\" line when it is sent somewhere; `uncertain block` stops it). A local rule adds GitHub App installation tokens in the stateless format of 2026 (`ghs_<app id>_<JWT>`, about 520 characters), which the gitleaks rule misses, and masks the whole token.",
+      "description": "221 key-format rules from gitleaks v8.30.1: 214 for a named provider's keys and 7 generic ones (API keys, private keys, JWTs, curl credentials, Kubernetes secrets). A whole, unquoted environment-variable reference after a key (`$OTHER_KEY`, `${KEY}`, `$env:KEY`, `%KEY%`) is a name and is left alone; a quoted or mixed-case reference is masked like a value, since whether it is expanded depends on the program that reads it; in a Bash or PowerShell command, a value that is only variable references is not stopped as a raw secret (it runs with a \"not protected\" line when it is sent somewhere; `uncertain block` stops it). A local rule adds GitHub App installation tokens in the stateless format of 2026 (`ghs_<app id>_<JWT>`, about 520 characters), which the gitleaks rule misses, and masks the whole token.",
       "claude_code": "packages/zeroh-disclosure-core/detector.js with the vendored engine (gitleaks rules imported by the vendored generator; one rule, pkcs12-file, skipped)",
       "evidence": [
         "packages/zeroh-disclosure-core/detector.js",
@@ -2859,9 +2859,10 @@
       "id": "mgmt.user-authority",
       "area": "management",
       "description": "Changes to ZeroH's protection run only for your own typed command, never for the model; a Skill or SlashCommand call of such a command is refused. Outside Claude Code they apply only after you type the four-character code shown. Status-line on/off remains user-only because it writes Claude Code settings, but runs without a code; presentation changes are model-runnable.",
-      "claude_code": "UserPromptSubmit ticket for user-only commands; settings guard for model calls; terminal confirmation code only for protection changes",
+      "claude_code": "PreSkillShellCommand ticket for user-only commands you typed (Claude Code 2.1.332 or later); settings guard for model calls; terminal confirmation code only for protection changes",
       "evidence": [
         "packages/zeroh-disclosure-core/user-authority.js",
+        "lib/hook-steps/pre-skill-shell-command/typed-command.js",
         "packages/shell-analysis/settings-guard.js",
         "bin/zeroh-disclosure.mjs",
         "test/zeroh-disclosure-core/user-authority.test.mjs",

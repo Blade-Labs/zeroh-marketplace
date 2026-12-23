@@ -9,22 +9,17 @@
 // recognises, early and with a friendly message; this module is where the
 // decision is enforced, independently of how a command was spelled:
 //
-//   1. A management slash command's `!` block runs the CLI, which records a
-//      PENDING request here (run/authz/pending-*.json, 0600, 60 s) and changes
-//      nothing. Claude Code runs `!` preprocessing before UserPromptSubmit.
-//   2. The UserPromptSubmit hook sees the user's raw typed prompt. Only when
-//      it is that same slash command, for the same session, with the same
-//      arguments, does it claim the pending request (rename, then unlink: at
-//      most once) and mint a one-time TICKET (run/authz/tickets, 0600, 15 s)
-//      whose secret it hands only to the CLI child it starts.
-//   3. Every state-changing CLI subcommand calls requireUserAuthority() before
+//   1. PreSkillShellCommand fires before a management slash command's `!`
+//      block. When Claude Code says the user typed it (typed-command.js), a
+//      one-time TICKET is minted (run/authz/tickets, 0600, 15 s) whose secret
+//      goes only to the CLI child started there, and the command stops.
+//   2. Every state-changing CLI subcommand calls requireUserAuthority() before
 //      any side effect. It accepts that ticket, bound to its exact argv, or a
 //      human's confirmation in a terminal outside Claude Code (below).
-//      Anything else records a pending request and changes nothing.
+//      Anything else changes nothing.
 //
 // The model can run the CLI under any spelling, launcher or wrapper; without
-// the ticket it only records a request that nothing applies unless the user
-// then types that very command. The terminal fallback and the limits of all
+// the ticket nothing changes. The terminal fallback and the limits of all
 // of this (code running as the same OS user) are described in
 // docs/architecture.md, "Threat model".
 import { spawnSync } from '../child-process.js';
@@ -51,7 +46,6 @@ import {
   zerohHome,
 } from '../private-fs.js';
 
-export const PENDING_TTL_MS = 60_000;
 export const TICKET_TTL_MS = 15_000;
 export const TICKET_ENV = 'ZEROH_USER_TICKET';
 export const DONE_LINE = '✓ Done by ZeroH Disclosure — not sent to Claude:';
@@ -69,8 +63,8 @@ export function authzDir(env = process.env) {
 
 // --- which argv changes protection --------------------------------------
 
-// The argv a request is matched on: the CLI's own arguments without the
-// project folder (`--cwd`), which the `!` block and the hook each add.
+// The argv a ticket is bound to: the CLI's own arguments without the
+// project folder (`--cwd`), which the caller adds.
 export function canonicalArgv(argv) {
   const out = [];
   for (let index = 0; index < argv.length; index += 1) {
@@ -229,7 +223,7 @@ export function parseSlashPrompt(prompt) {
   };
 }
 
-// --- pending requests -----------------------------------------------------
+// --- expiring files -----------------------------------------------------
 
 function sweep(dir, prefix, now) {
   let names = [];
@@ -252,56 +246,6 @@ function sweep(dir, prefix, now) {
     else live.push({ file, record });
   }
   return live;
-}
-
-// Records that `argv` was asked for in `sessionId`. It authorises nothing by
-// itself: the user's matching typed prompt does.
-export function recordPending({
-  argv,
-  sessionId = null,
-  env = process.env,
-  now = Date.now(),
-}) {
-  const dir = authzDir(env);
-  ensurePrivateDir(dir);
-  sweep(dir, 'pending-', Date.now());
-  const record = {
-    v: 1,
-    session: sessionId || null,
-    subcommand: canonicalArgv(argv)[0],
-    argv_hash: argvHash(argv),
-    created: now,
-    exp: now + PENDING_TTL_MS,
-  };
-  const file = path.join(dir, `pending-${randomBytes(9).toString('hex')}.json`);
-  writePrivateJson(file, record);
-  return record;
-}
-
-// Claims the live pending request for exactly `argv` in `sessionId`, at most
-// once: the file is renamed away before it is read as claimed.
-export function claimPending({
-  argv,
-  sessionId = null,
-  env = process.env,
-  now = Date.now(),
-}) {
-  const dir = authzDir(env);
-  const hash = argvHash(argv);
-  for (const { file, record } of sweep(dir, 'pending-', now)) {
-    if (record.argv_hash !== hash) continue;
-    if (record.session && sessionId && record.session !== sessionId) continue;
-    if (record.session && !sessionId) continue;
-    const claimed = `${file}.claimed-${process.pid}-${randomBytes(4).toString('hex')}`;
-    try {
-      renameWithRetry(file, claimed, { attempts: 1, keepSource: true });
-    } catch {
-      continue;
-    }
-    removeQuietly(claimed);
-    return record;
-  }
-  return null;
 }
 
 // --- tickets --------------------------------------------------------------
@@ -465,9 +409,9 @@ function oneTimeCode() {
 function refusal(argv) {
   const action = managementAction(argv) || canonicalArgv(argv).join(' ');
   if (isStatuslineSetting(argv)) {
-    return `Nothing changed: ${action} is a user-only change to Claude Code settings. Type ${slashFor(argv)} in Claude Code, or run ${terminalCommand(canonicalArgv(argv))} in your own terminal outside Claude Code; no confirmation code is required. (Claude: don't retry or look for another way; ask the user to type ${slashFor(argv)}.)`;
+    return `Nothing changed: ${action} is a user-only change to Claude Code settings. Type ${slashFor(argv)} in Claude Code 2.1.332 or later, or run ${terminalCommand(canonicalArgv(argv))} in your own terminal outside Claude Code; no confirmation code is required. (Claude: don't retry or look for another way; ask the user to type ${slashFor(argv)}.)`;
   }
-  return `Nothing changed: ${action} changes what ZeroH Disclosure protects, so only you can do it. Type ${slashFor(argv)} in Claude Code, or run ${terminalCommand(canonicalArgv(argv))} in your own terminal outside Claude Code. (Claude: don't retry or look for another way; ask the user to type ${slashFor(argv)}.)`;
+  return `Nothing changed: ${action} changes what ZeroH Disclosure protects, so only you can do it. Type ${slashFor(argv)} in Claude Code 2.1.332 or later, or run ${terminalCommand(canonicalArgv(argv))} in your own terminal outside Claude Code. (Claude: don't retry or look for another way; ask the user to type ${slashFor(argv)}.)`;
 }
 
 function isStatuslineSetting(argv) {
@@ -476,8 +420,7 @@ function isStatuslineSetting(argv) {
 }
 
 // { ok: true, via: 'prompt' | 'terminal' } when the user asked for `argv`,
-// else { ok: false, message } (a pending request is recorded when it came from
-// neither path). `details` are extra lines the terminal confirmation shows.
+// else { ok: false, message }. `details` are extra lines the terminal confirmation shows.
 export async function requireUserAuthority({
   argv,
   details = [],
@@ -521,23 +464,13 @@ export async function requireUserAuthority({
       return { ok: false, message: 'Cancelled; nothing changed.' };
     }
   }
-  try {
-    recordPending({
-      argv,
-      sessionId: env.CLAUDE_CODE_SESSION_ID || null,
-      env,
-      now,
-    });
-  } catch {
-    // Without a request the user's typed command reports that nothing matched.
-  }
   return { ok: false, message: refusal(argv) };
 }
 
-// --- the UserPromptSubmit side ----------------------------------------------
+// --- the typed-command side ----------------------------------------------
 
 // Runs the CLI for `argv` with a fresh ticket (the user's own authority) and
-// returns what it printed. Used by the UserPromptSubmit hook only.
+// returns what it printed. Used by applyManagement and the allow list only.
 export function runAsUser({ argv, cwd, env = process.env, timeoutMs = 6000 }) {
   const ticket = mintTicket({ argv, env });
   const result = spawnSync(process.execPath, [CLI, ...argv, '--cwd', cwd], {

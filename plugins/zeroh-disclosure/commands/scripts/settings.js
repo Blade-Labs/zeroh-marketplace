@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // /zeroh-disclosure:settings (T-37): the settings a user changes from inside
 // Claude Code. Presentation changes run here immediately; user-only changes
-// record a request that the user's own typed command applies.
+// are applied before this runs, by PreSkillShellCommand, when the user typed them.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readBannerMode } from '../../lib/banner.js';

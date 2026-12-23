@@ -41,11 +41,13 @@ that changes protection shows a code to type back); see [Run the CLI](how-to.md#
 ## "Nothing changed: … only you can do it"
 
 ZeroH's command-line tool was run from inside Claude Code (by Claude through Bash or PowerShell, or
-from Claude Code's `!` shell) for a command that changes what ZeroH protects. It records the
-request and changes nothing. Type the slash command it names (for example
-`/zeroh-disclosure:proxy off`) in Claude Code, or run the terminal command it names in a terminal
-outside Claude Code. "ZeroH found no matching request" after a slash command means the command's
-request expired (it lasts a minute) or its arguments were quoted differently; type it again.
+from Claude Code's `!` shell) for a command that changes what ZeroH protects. Type the slash
+command it names (for example `/zeroh-disclosure:proxy off`) yourself in Claude Code, or run the
+terminal command it names in a terminal outside Claude Code.
+
+If you typed the slash command and still see this, Claude Code did not tell ZeroH that you started
+it. That needs Claude Code 2.1.332 or later (`claude --version`) in its interactive terminal; it
+does not work with `claude -p`, the Agent SDK or an editor extension. Use the terminal command there.
 
 ## `@zeroh` is not found
 
@@ -455,9 +457,10 @@ forward a request depends on whether retrying can help:
   or asks for a password, an upstream that points back at the proxy, or a vault that cannot be
   opened. When the proxy is not running at all, the next
   prompt tries to restart it for up to three seconds; if this session's URL still does not answer,
-  ZeroH stops the prompt and says once: "ZeroH's local proxy isn't running, so what you type can't be
-  masked in this session. Restart Claude Code to continue without it; until then typed secrets are
-  stopped, not sent." Later prompts in the same session get a short reminder. The next session
+  ZeroH stops the prompt and says: "ZeroH's local proxy isn't running, so what you type can't be
+  masked in this session. Send your message again to retry; if it stays down, restart Claude Code.
+  Until then typed secrets are stopped, not sent." Every later prompt tries again, so the session
+  continues as soon as the proxy is back. The next session
   reaches the proxy on a new port if another program took the old one, or connects directly (ZeroH
   takes its entry out) when the proxy cannot run. Each fallback writes a local report
   (`<ZEROH_HOME>/reports/proxy-<time>.json`, never sent); `zeroh-disclosure doctor --report` prints a

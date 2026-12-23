@@ -86,7 +86,7 @@ test('Windows removal hides the detached child, Claude commands and scheduled ta
       CLAUDECODE: '1',
       CLAUDE_CODE_SESSION_ID: 'windows-removal',
     };
-    const { recordPending, handleManagementPrompt } =
+    const { applyManagement } =
       await import('../../packages/zeroh-disclosure-core/user-authority.js');
     const { removePlugin } =
       await import('../../packages/zeroh-disclosure-core/plugin-removal.js');
@@ -107,13 +107,8 @@ test('Windows removal hides the detached child, Claude commands and scheduled ta
       assert.equal(existsSync(file), false);
     }
     assert.deepEqual(calls, [], 'lock acquisition must not spawn a process');
-    recordPending({
+    const result = applyManagement({
       argv: ['uninstall', '--yes'],
-      sessionId: 'windows-removal',
-      env,
-    });
-    const result = handleManagementPrompt({
-      prompt: '/zeroh-disclosure:uninstall',
       sessionId: 'windows-removal',
       cwd: base,
       env,

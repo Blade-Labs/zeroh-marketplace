@@ -8,6 +8,26 @@ const ASSIGNMENT =
 const OPENER =
   /(?:^|[=:\s])(?:(?:await|new)[ \t]+)?(?:[A-Za-z_$][\w$.]*[ \t]*)?\([ \t]*$|(?:^|[=:][ \t]*)[[{][ \t]*$/u;
 
+// One line of text read as a configuration line (`KEY=…`, `key: …`,
+// `- export KEY=…`, `$env:Key = …`): offsets in `raw` of the text after any
+// list or quote marker, of the value (-1 when the line assigns nothing) and of
+// a trailing comment (-1 when none). `set`/`setx` assign only in a shell.
+export function configurationLine(raw, context) {
+  const prefix =
+    PRESENTATION.exec(raw)?.[0].length ?? raw.match(/^[ \t]*/u)[0].length;
+  const stripped = raw.slice(prefix);
+  const assignment =
+    /^(?:set|setx)[ \t]/iu.test(stripped) && context?.channel !== 'shell'
+      ? null
+      : ASSIGNMENT.exec(stripped);
+  return {
+    prefix,
+    stripped,
+    rhs: assignment ? prefix + assignment[0].length : -1,
+    comment: raw.search(context?.language === 'ini' ? /[ \t][;#]/u : /[ \t]#/u),
+  };
+}
+
 export class AssignmentIndex {
   constructor(text, context, shellQuotes) {
     this.text = text;
@@ -60,24 +80,18 @@ export class AssignmentIndex {
     for (let start = 0; start < text.length;) {
       const newline = text.indexOf('\n', start);
       const end = newline < 0 ? text.length : newline;
-      const raw = text.slice(start, end);
-      const prefix =
-        PRESENTATION.exec(raw)?.[0].length ?? raw.match(/^[ \t]*/u)[0].length;
-      const stripped = raw.slice(prefix);
-      const assignment =
-        /^(?:set|setx)[ \t]/iu.test(stripped) && context?.channel !== 'shell'
-          ? null
-          : ASSIGNMENT.exec(stripped);
+      const { prefix, stripped, rhs, comment } = configurationLine(
+        text.slice(start, end),
+        context,
+      );
       const line = {
         start,
         end,
         prefix: start + prefix,
-        configuration: Boolean(assignment),
-        rhs: assignment ? start + prefix + assignment[0].length : -1,
+        configuration: rhs >= 0,
+        rhs: rhs >= 0 ? start + rhs : -1,
         lookback: previousOpener,
-        comment: raw.search(
-          context?.language === 'ini' ? /[ \t][;#]/u : /[ \t]#/u,
-        ),
+        comment,
         skip:
           /^(?:```|~~~)/u.test(stripped) ||
           (context?.language === 'ini' &&

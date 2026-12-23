@@ -52,6 +52,7 @@ import {
 } from '../service-manager.js';
 import {
   PORT_RELEASE_WAIT_MS,
+  SLOW_HEALTH_TIMEOUT_MS,
   START_TIMEOUT_MS,
   delay,
   freePort,
@@ -500,6 +501,10 @@ async function ensureDaemonRunning({
   let health = config.port
     ? await probeProxy(portUrl(config.port), {
         controlToken: config.controlToken,
+        timeoutMs: Math.max(
+          1,
+          Math.min(SLOW_HEALTH_TIMEOUT_MS, deadline - Date.now()),
+        ),
       })
     : null;
   let upgraded = false;

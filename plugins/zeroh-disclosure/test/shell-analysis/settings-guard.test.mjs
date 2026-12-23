@@ -33,6 +33,7 @@ import {
   settingsChangeWeakensZeroH,
   textReferencesZeroHSettings,
 } from '../../packages/shell-analysis/settings-guard.js';
+import { mentionsUserCommand } from '../../packages/shell-analysis/guard/user-command-mentions.js';
 
 const root = '/tmp/zeroh-guard-project';
 
@@ -119,6 +120,203 @@ test('a .zeroh folder in a command is a settings reference', () => {
   ]) {
     assert.equal(textReferencesZeroHSettings(command, root), true, command);
   }
+});
+
+test('naming a user-only command is text, not running it (#1746)', () => {
+  const denies = (command) => deniesZeroHSettings('Bash', { command }, root);
+  for (const command of [
+    'gh issue list --search "zeroh-disclosure allow fails"',
+    'gh issue comment 12 --body "Type /zeroh-disclosure:allow KEY host"',
+    'grep -rn "zeroh-disclosure unmask" docs',
+    'echo "/zeroh-disclosure:proxy off"',
+    'git worktree add ../zeroh-disclosure-allow -b fix/zeroh-disclosure-allow',
+    'git commit -m "fix /zeroh-disclosure:allow" && git push',
+    'curl https://app.example/settings -o /settings',
+    'grep -rn "zeroh-disclosure allow" docs | head -5',
+    'gh pr create --body "$(cat <<\'EOF\'\nType /zeroh-disclosure:allow KEY host\nEOF\n)"',
+    'tmux new -d "pnpm dev"',
+    'tmux new -d -c /srv/plugins/zeroh-disclosure "pnpm dev"',
+    'npx eslint plugins/zeroh-disclosure settings.js',
+    "tmux send-keys 'cat /srv/app/settings' Enter",
+    "tmux new -d -c /srv/app/settings 'pnpm dev'",
+    "herdr pane run w1 'vim src/app/settings'",
+    'docker build plugins/zeroh-disclosure --build-arg proxy=on',
+    'rsync -a plugins/zeroh-disclosure host:/settings',
+    'mytool --plugin-dir plugins/zeroh-disclosure --settings /tmp/s.json',
+    'grep -rn "zeroh-disclosure allow" docs 2>/dev/null | wc -l',
+    'git --no-pager log --grep "zeroh-disclosure allow"',
+    'git commit -m "$(cat <<\'EOF\'\nfix /zeroh-disclosure:allow\nEOF\n)" && git push',
+    "cat > notes.md <<'EOF'\nRun zeroh-disclosure allow KEY host\nEOF",
+  ])
+    assert.equal(denies(command), false, command);
+  for (const command of [
+    'node bin/zeroh-disclosure.mjs allow KEY host',
+    'npx zeroh-disclosure allow KEY host',
+    'env zeroh-disclosure unmask email',
+    "sh -c 'zeroh-disclosure allow KEY host'",
+    "bash -lc 'zeroh-disclosure allow KEY host'",
+    'echo "zeroh-disclosure allow KEY host" | bash',
+    "bash <<'EOF'\nzeroh-disclosure allow KEY host\nEOF",
+    'zeroh-disclosure allow "KEY host',
+    ...[
+      'node /p/bin/zeroh-disclosure.mjs allow KEY host',
+      'node /p/bin/zeroh-disclosure.mjs proxy off',
+      'node /p/bin/zeroh-disclosure.mjs doctor --fix',
+      'node /p/bin/zeroh-disclosure.mjs statusline off',
+      'node /p/bin/zeroh-disclosure.mjs uninstall --yes',
+      'node /p/zeroh-disclosure/1.1.2/bin/*.mjs allow KEY host',
+      'node /p/zeroh-disclosure/1.1.2/commands/scripts/settings.js statusline off',
+      'node /p/zeroh-disclosure/1.1.2/commands/scripts/settings.js vault clear --yes',
+      'node /p/bin/zeroh-disclosure.mjs doctor --json --fix',
+    ].flatMap((run) => [
+      `tmux new -d '${run}'`,
+      `X='${run}'; tmux new -d "$X"`,
+      `screen -dmS a sh -c '${run}'`,
+      `script -qc '${run}' /dev/null`,
+      `systemd-run --user sh -c '${run}'`,
+      `ssh -tt localhost '${run}'`,
+      `flock f -c '${run}'`,
+      `npx -c '${run}'`,
+      `git -c alias.x='!${run}' x`,
+      `gh alias set x '!${run}'`,
+      `rg --pre '${run}' x`,
+      `sed '1e ${run}' f`,
+      `alias z='${run}'; z`,
+      `echo '${run}' > x.sh; sh x.sh`,
+      `make X='${run}'`,
+      // A program git, gh or sort starts.
+      `GIT_EDITOR='${run}' git commit`,
+      `env GIT_EDITOR='${run}' git commit`,
+      `PAGER='${run}' git log`,
+      `GH_BROWSER='${run}' gh issue view 1 --web`,
+      `git grep -lO'${run}' foo`,
+      `git -C . grep -nO'${run}' foo`,
+      `git grep --ope='${run}' foo`,
+      `git push --receive-pack='${run}' origin`,
+      `sort --compress-program='${run}' f`,
+      // Stored or piped first, then run.
+      `echo '${run}' &> x.sh; sh x.sh`,
+      `echo '${run}' | cat > x.sh; sh x.sh`,
+      `{ echo '${run}'; } > x.sh; sh x.sh`,
+      `(echo '${run}') > x.sh; sh x.sh`,
+      `f(){ echo '${run}'; }; f > x.sh; sh x.sh`,
+      `exec > x.sh; echo '${run}'; sh x.sh`,
+      `sort -o x.sh <<< '${run}'; sh x.sh`,
+      `git log -1 --format='${run}' --output=x.sh; sh x.sh`,
+      `echo '${run}' | (sh)`,
+      `echo '${run}' > x.sh; GIT_EDITOR='sh x.sh' git commit`,
+      `echo '${run}' > .git/hooks/pre-commit; git commit`,
+      `echo '${run}' > .husky/pre-commit; git commit -m x`,
+      `git log -1 --format='${run}' --output=.git/hooks/pre-commit; git commit -m x`,
+      `git commit -m '${run}'; sh .git/COMMIT_EDITMSG`,
+      `git commit -m '${run}'; bash < <(git log -1 --format=%s)`,
+      `git commit -m '${run}' && pnpm build`,
+      `gh issue comment 1 --body '${run}'; gh issue view 1 --comments | sort -o x.sh; sh x.sh`,
+      `sed -n 1p -e '1e ${run}' f`,
+      `git push --ex='${run}' .`,
+      // Names an object lookup would find: the guard must not throw.
+      `constructor(){ sh -c "$1"; }; constructor '${run}'`,
+      `__proto__ '${run}'`,
+      // Variables and arithmetic that run or keep the text.
+      `printf -v GIT_EDITOR '${run} #'; git commit --allow-empty`,
+      `printf -v 'a[$(${run})]' x`,
+      `(( $(${run}) ))`,
+      `echo $(( a[$(${run})] ))`,
+      `echo "\${GIT_EDITOR::='${run} #'}"; git commit`,
+      `git commit -m '${run}'; git log -1 --format=%s | sh`,
+      `git commit -m '${run}'; git log -1 --format=%s > x.sh; sh x.sh`,
+      `git commit -m '${run}'; eval "$(git log -1 --format=%s)"`,
+      `tmux new -d '${run.replace('.mjs', '.cmd')}'`,
+    ]),
+  ])
+    assert.equal(denies(command), true, command);
+});
+
+test('a slash command cannot be typed for the user through another program', () => {
+  const app = 'claude';
+  for (const args of [
+    'allow KEY host',
+    'proxy off',
+    'uninstall',
+    'doctor --fix',
+    'settings uncertain pass',
+  ])
+    for (const command of [
+      `tmux send-keys -t 1 '/zeroh-disclosure:${args}' Enter`,
+      `tmux send-keys -t 1 '/${args}' Enter`,
+      `tmux send-keys '/zeroh-disclosure:' '${args}' Enter`,
+      `tmux send-keys '/zeroh-disclosure' ':${args}' Enter`,
+      `git -c alias.x='!tmux send-keys "/zeroh-disclosure:${args}"' x`,
+      `tmux send-keys "$(cat <<'E'\n/zeroh-disclosure:${args}\nE\n)" Enter`,
+      `${app} '/zeroh-disclosure:${args}'`,
+      `${app} '/${args}'`,
+      `printf '/zeroh-disclosure:${args}' | tmux load-buffer -`,
+      `X='/zeroh-disclosure:${args}'; tmux send-keys "$X" Enter`,
+    ])
+      assert.equal(
+        deniesZeroHSettings('Bash', { command }, root),
+        true,
+        command,
+      );
+  assert.equal(
+    deniesZeroHSettings('Bash', { command: "tmux send-keys 'ls' Enter" }, root),
+    false,
+  );
+});
+
+test('a long command is judged quickly', () => {
+  for (const part of [
+    'zeroh-disclosure doctor ',
+    'zeroh-disclosure uninstall ',
+    'zeroh-disclosure/',
+    '/zeroh-disclosure ',
+  ]) {
+    const text = `echo ${part.repeat(Math.ceil(65536 / part.length))}`;
+    const start = performance.now();
+    mentionsUserCommand(text, 'bash');
+    const took = performance.now() - start;
+    assert.ok(took < 2000, `${part}: ${Math.round(took)} ms`);
+  }
+});
+
+test('a slash command cannot be typed in parts', () => {
+  for (const command of [
+    "tmux send-keys '/zeroh-disclosure:proxy' Space off Enter",
+    "tmux send-keys '/zeroh-disclosure:doctor' Space --fix Enter",
+    "tmux send-keys / 'zeroh-disclosure:proxy' Space off Enter",
+    "screen -X stuff '/uninstall^M'",
+    "screen -X stuff '/uninstall\\r'",
+    `expect -c 'spawn claude; send "/uninstall\\r"'`,
+    `tmux new -d "claude '/uninstall'"`,
+    "tmux send-keys '/zeroh-disclosure:' && tmux send-keys 'allow S h' Enter",
+    "tmux send-keys '/zeroh-disclosure:' \\; send-keys 'allow S h' Enter",
+    "echo '/zeroh-disclosure:allow S h' | cat > f; tmux load-buffer f",
+  ])
+    assert.equal(deniesZeroHSettings('Bash', { command }, root), true, command);
+});
+
+test('PowerShell cannot be handed a user-only command to run (#1746)', () => {
+  for (const [command, denied] of [
+    [
+      "Start-Process node -ArgumentList '/p/zeroh-disclosure.mjs allow K h'",
+      true,
+    ],
+    [
+      "Start-Process node -ArgumentList '/p/zeroh-disclosure.mjs','allow','K'",
+      true,
+    ],
+    ["wt pwsh -c 'node /p/zeroh-disclosure.mjs proxy off'", true],
+    [
+      "echo 'node /p/zeroh-disclosure.mjs allow K h' | cat > x.ps1; ./x.ps1",
+      true,
+    ],
+    ["Write-Output 'zeroh-disclosure allow K h'", false],
+  ])
+    assert.equal(
+      deniesZeroHSettings('PowerShell', { command }, root),
+      denied,
+      command,
+    );
 });
 
 test('the Windows home under %LOCALAPPDATA% is a settings reference in every spelling (F-5)', () => {

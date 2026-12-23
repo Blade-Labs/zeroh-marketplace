@@ -107,9 +107,11 @@ if (!MONOREPO) {
         };
         log(row);
         if (baseline) return;
+        // A placeholder is a name in the unquoted shapes (ruling 9, and the
+        // 11 Dec 2026 ruling for an unquoted assignment): it matches the base.
         const exempt =
           isDocumentationPlaceholder(value) &&
-          ['URL password', 'unquoted credential'].includes(shape);
+          ['URL password', 'unquoted credential', 'assignment'].includes(shape);
         assert.deepEqual(
           row,
           baselines[`${label}|${shape}`][exempt ? 'base' : 'head'],

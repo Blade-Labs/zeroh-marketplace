@@ -29,10 +29,12 @@ matching of your own values is the plugin's (`packages/shell-analysis/secrets.js
   `Authorization` headers, credentials in URLs and connection strings, signed URLs, OTP seeds and
   password hashes. A value next to a key-like name counts only when it looks like a value: code
   after the name (`process.env.X`, `API_KEY`, a type, a call, a package version, a format
-  placeholder) and plain names made only of letters are left alone. A variable reference (`$KEY`,
-  `${KEY}`, `$env:KEY`, `%KEY%`, `{{ x }}`, `${{ secrets.KEY }}`) is masked like a value: whether it
-  is expanded depends on the program that reads it, which the detector can't know, and a masked
-  reference is put back where it is used. In a Bash or PowerShell command, a value that is only
+  placeholder) and plain names made only of letters are left alone. A whole, unquoted environment-variable
+  reference after a key (`$OTHER_KEY`, `${DB_PASS}`, `$env:DB_PASS`, `%DB_PASS%`) is a name, not a
+  secret, and is left alone, as in the shared detector. A quoted reference (`"$DB_PASSWORD"`) or one
+  whose name does not read as an environment variable (mixed case or a digit inside a word, such as
+  `$Tr0ub4dor9`) is masked like a value: whether it is expanded depends on the program that reads
+  it, which the detector can't know, and a masked reference is put back where it is used. In a Bash or PowerShell command, a value that is only
   variable references is not stopped as a raw secret; the command runs with a notice when it sends
   something somewhere (`uncertain block` stops it), because ZeroH can't see what the variable holds.
   A plain word found this way (`password=<word>`) is masked where the name is beside it, and not
@@ -158,10 +160,12 @@ normal-work sample. Without their context word, dates of birth would match 149 t
 forms in 28 files, month names in 23: versions such as `4.1.10`, release dates) and passports 47
 times in 15 files.
 
-Variable references are masked on purpose. On a 145-case corpus of shell, PowerShell, cmd, env,
+Quoted variable references are masked on purpose. On a 145-case corpus of shell, PowerShell, cmd, env,
 YAML, JSON, connection-string and CI forms (the detection engine's
-`test/exceptions-corpus.test.mjs`), 23 texts that hold only a reference (`$STRIPE_KEY`,
-`${DB_PASS}`, `$env:DB_PASS`, `%DB_PASS%`, `${{ secrets.X }}`, `$(cat file)`) are masked in place;
+`test/exceptions-corpus.test.mjs`), 17 texts that hold only a reference (a quoted `-u "$STRIPE_KEY:"`,
+a quoted value under a secret key, a reference in a URL) are masked in place; 7 that hold a whole,
+unquoted name after a key (`API_KEY=$OTHER_KEY`, `Pwd=${DB_PASS};`, `API_KEY=%OTHER_KEY%`) are now
+left alone;
 15 real values are still missed there (plain words under a secret key in env and config files,
 JDBC `&password=`, `redis://:pw@`, Go `:=`, `mysql --password=`, some curl forms gitleaks' rule
 does not match).

@@ -2,11 +2,10 @@
 
 // rc.2 item 1 (Astra R3): a change to ZeroH's own protection happens only on
 // the user's authority. The CLI refuses a state-changing subcommand unless it
-// holds a one-time ticket that the UserPromptSubmit hook mints for the user's
-// own typed slash command (matched against the pending request the command's
-// `!` block recorded), or a human confirms it in a terminal outside Claude
-// Code. Any other caller (the model's Bash, PowerShell or Monitor, whatever
-// the spelling) changes nothing.
+// holds a one-time ticket that PreSkillShellCommand mints for a slash command
+// Claude Code says the user typed, or a human confirms it in a terminal outside
+// Claude Code. Any other caller (the model's Bash, PowerShell or Monitor,
+// whatever the spelling) changes nothing.
 import '../helpers.mjs';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
@@ -16,6 +15,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   utimesSync,
   writeFileSync,
@@ -24,24 +24,29 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
-import { fakeProgram, PLUGIN, runHook, tempProject } from '../helpers.mjs';
+import {
+  FAKE_STRIPE,
+  fakeProgram,
+  PLUGIN,
+  runHook,
+  tempProject,
+  typeCommand,
+} from '../helpers.mjs';
 import { asUser } from '../as-user.mjs';
 import { applyFirstRunDefaults } from '../../lib/first-run.js';
 import {
   beginRemoval,
   canonicalArgv,
-  claimPending,
   DONE_LINE,
-  handleManagementPrompt,
   finishRemoval,
   managementAction,
   mintTicket,
   parseSlashPrompt,
   processAncestry,
-  recordPending,
   requireUserAuthority,
   slashToCli,
 } from '../../packages/zeroh-disclosure-core/user-authority.js';
+import { typedManagementArgv } from '../../lib/hook-steps/pre-skill-shell-command/typed-command.js';
 import {
   acquireFileLock,
   releaseFileLock,
@@ -102,13 +107,6 @@ function allowFile(project) {
   return null;
 }
 
-function pendingFiles(project) {
-  const dir = path.join(project.home, 'run', 'authz');
-  return existsSync(dir)
-    ? readdirSync(dir).filter((name) => name.startsWith('pending-'))
-    : [];
-}
-
 test('typed uninstall returns through the loader while its detached child finishes', async () => {
   const project = tempProject();
   const fakeClaude = path.join(project.dir, 'slow-claude.mjs');
@@ -133,37 +131,38 @@ test('typed uninstall returns through the loader while its detached child finish
     CLAUDE_CODE_SESSION_ID: 'slow-uninstall',
     ZEROH_CLAUDE_BIN: fakeProgram(fakeClaude),
   });
-  const argv = ['uninstall', '--yes'];
-  recordPending({ argv, sessionId: 'slow-uninstall', env });
-  const result = runHook(
-    'user-prompt-submit',
-    { session_id: 'slow-uninstall', prompt: '/zeroh-disclosure:uninstall' },
-    { project, extraEnv: env },
-  );
-  assert.equal(result.code, 2, result.stderr);
+  const result = typeCommand('/zeroh-disclosure:uninstall', {
+    project,
+    extraEnv: env,
+  }).command;
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.json?.continue, false);
   assert.equal(
     existsSync(finished),
     false,
     'the hook returned before the detached command finished',
   );
   assert.match(
-    result.json?.reason ?? '',
+    result.json?.stopReason ?? '',
     /removal is running in the background/u,
   );
-  assert.match(result.json?.reason ?? '', /every removal step finished/u);
+  assert.match(result.json?.stopReason ?? '', /every removal step finished/u);
   assert.match(
-    result.json?.reason ?? '',
+    result.json?.stopReason ?? '',
     /type \/zeroh-disclosure:uninstall again/u,
     JSON.stringify(result),
   );
   assert.match(
-    result.json?.reason ?? '',
+    result.json?.stopReason ?? '',
     /claude plugin uninstall zeroh-disclosure@zeroh/u,
   );
-  assert.doesNotMatch(result.json?.reason ?? '', /zeroh-disclosure:doctor/u);
-  const log = /Read its log: (.+?)\. If/u.exec(result.json.reason)?.[1];
+  assert.doesNotMatch(
+    result.json?.stopReason ?? '',
+    /zeroh-disclosure:doctor/u,
+  );
+  const log = /Read its log: (.+?)\. If/u.exec(result.json.stopReason)?.[1];
   assert.ok(log);
-  assert.equal(result.json.reason.split(log).length - 1, 1);
+  assert.equal(result.json.stopReason.split(log).length - 1, 1);
   assert.throws(() => beginRemoval(env), /removal is already running/u);
   if (process.platform !== 'win32') {
     assert.equal(statSync(path.dirname(log)).mode & 0o777, 0o700);
@@ -238,17 +237,11 @@ test('a slow removal child owns the handoff before the next prompt can route', a
     NODE_OPTIONS: `--import=${pathToFileURL(preload).href}`,
     ZEROH_CLAUDE_BIN: path.join(project.dir, 'no-claude'),
   });
-  const argv = ['uninstall', '--yes'];
-  recordPending({ argv, sessionId: 'slow-start-window', env });
-  const result = runHook(
-    'user-prompt-submit',
-    {
-      session_id: 'slow-start-window',
-      prompt: '/zeroh-disclosure:uninstall',
-    },
-    { project, extraEnv: env },
-  );
-  assert.match(result.json?.reason ?? '', /removal is running/u);
+  const result = typeCommand('/zeroh-disclosure:uninstall', {
+    project,
+    extraEnv: env,
+  }).command;
+  assert.match(result.json?.stopReason ?? '', /removal is running/u);
   try {
     const readyDeadline = performance.now() + 30000;
     while (!existsSync(ready) && performance.now() < readyDeadline)
@@ -289,7 +282,7 @@ test('a slow removal child owns the handoff before the next prompt can route', a
     performance.now() < commitDeadline
   )
     await delay(100);
-  const log = /Read its log: (.+?)\. If/u.exec(result.json.reason)?.[1];
+  const log = /Read its log: (.+?)\. If/u.exec(result.json.stopReason)?.[1];
   assert.equal(
     state,
     'committed',
@@ -306,19 +299,16 @@ test('detached removal logs failure before cleanup and advises retrying ZeroH un
     ZEROH_HOME: path.join(project.dir, 'user-home'),
     CLAUDE_CODE_SESSION_ID: 'failed-uninstall',
   });
-  const argv = ['uninstall', '--yes'];
-  recordPending({ argv, sessionId: 'failed-uninstall', env });
-  const result = runHook(
-    'user-prompt-submit',
-    { session_id: 'failed-uninstall', prompt: '/zeroh-disclosure:uninstall' },
-    { project, extraEnv: env },
-  );
+  const result = typeCommand('/zeroh-disclosure:uninstall', {
+    project,
+    extraEnv: env,
+  }).command;
   assert.match(
-    result.json?.reason ?? '',
+    result.json?.stopReason ?? '',
     /type \/zeroh-disclosure:uninstall again/u,
     JSON.stringify(result),
   );
-  const log = /Read its log: (.+?)\. If/u.exec(result.json.reason)?.[1];
+  const log = /Read its log: (.+?)\. If/u.exec(result.json.stopReason)?.[1];
   assert.ok(log);
   for (let attempt = 0; attempt < 50; attempt += 1) {
     if (/local cleanup failed/u.test(readFileSync(log, 'utf8'))) break;
@@ -419,7 +409,7 @@ test('a reused PID remains live until the stale mtime rule applies', async () =>
   }
 });
 
-test('failed local cleanup keeps a tombstone and still permits an uninstall retry', () => {
+test('failed local cleanup keeps a tombstone and still permits an uninstall retry', async () => {
   const project = tempProject();
   const proxyDir = path.join(project.home, 'proxy');
   mkdirSync(proxyDir, { recursive: true });
@@ -439,6 +429,20 @@ test('failed local cleanup keeps a tombstone and still permits an uninstall retr
   assert.match(result.stdout, /local cleanup failed/u);
   assert.equal(existsSync(path.join(project.home, 'uninstalled')), true);
   assert.equal(uninstallState(envOf(project)), 'failed');
+  rmSync(path.join(proxyDir, 'manager.lock'));
+  const retry = typeCommand('/zeroh-disclosure:uninstall', {
+    project,
+    extraEnv: envOf(project, {
+      ZEROH_CLAUDE_BIN: path.join(project.dir, 'no-claude'),
+    }),
+  });
+  assert.equal(retry.prompt.stdout, '');
+  assert.match(retry.command.json?.stopReason ?? '', /removal is running/u);
+  for (let attempt = 0; attempt < 150; attempt += 1) {
+    if (uninstallState(envOf(project)) === 'committed') break;
+    await delay(100);
+  }
+  assert.equal(uninstallState(envOf(project)), 'committed');
 });
 
 // #541 review: a refused uninstall attempted nothing, so it reports no
@@ -590,16 +594,8 @@ test('the CLI refuses every protection change without the user (Astra R3)', () =
   assert.equal(existsSync(path.join(project.home, 'banner.json')), false);
   assert.equal(existsSync(project.settings), false);
   assert.ok(existsSync(path.join(project.home, 'vault')));
-  // Each refusal left a pending request (it changes nothing by itself).
-  assert.ok(pendingFiles(project).length >= PROTECTION_CHANGES.length);
-  for (const name of pendingFiles(project)) {
-    const file = path.join(project.home, 'run', 'authz', name);
-    if (process.platform !== 'win32')
-      assert.equal(statSync(file).mode & 0o777, 0o600, name);
-    const pending = JSON.parse(readFileSync(file, 'utf8'));
-    assert.equal(pending.session, 's1');
-    assert.ok(pending.exp - pending.created <= 60_000);
-  }
+  // A refusal leaves nothing that could be applied later.
+  assert.equal(existsSync(path.join(project.home, 'run', 'authz')), false);
 });
 
 test('read-only subcommands need no authority', () => {
@@ -623,7 +619,6 @@ test('read-only subcommands need no authority', () => {
     const run = cli(project, args, { CLAUDE_CODE_SESSION_ID: 's1' });
     assert.doesNotMatch(run.stdout, /Nothing changed: /u, args.join(' '));
   }
-  assert.deepEqual(pendingFiles(project), []);
 });
 
 test('the argv a request is matched on: slash command to CLI argv', () => {
@@ -680,23 +675,6 @@ test('the argv a request is matched on: slash command to CLI argv', () => {
   assert.equal(managementAction(['uninstall']), null);
   assert.ok(managementAction(['doctor', '--fix']));
   assert.ok(managementAction(['vault', 'clear', '--yes']));
-});
-
-test('a pending request is claimed once, for the same session and argv only', () => {
-  const project = tempProject();
-  const env = envOf(project);
-  const argv = ['proxy', 'off'];
-  recordPending({ argv, sessionId: 's1', env });
-  assert.equal(claimPending({ argv, sessionId: 's2', env }), null);
-  assert.equal(
-    claimPending({ argv: ['proxy', 'on'], sessionId: 's1', env }),
-    null,
-  );
-  assert.ok(claimPending({ argv, sessionId: 's1', env }));
-  assert.equal(claimPending({ argv, sessionId: 's1', env }), null);
-  // Expired requests are never claimed.
-  recordPending({ argv, sessionId: 's1', env, now: Date.now() - 61_000 });
-  assert.equal(claimPending({ argv, sessionId: 's1', env }), null);
 });
 
 test('a ticket authorises exactly its argv, once', async () => {
@@ -845,53 +823,167 @@ test(
   },
 );
 
-test('UserPromptSubmit applies a typed management command and stops the prompt', () => {
+const rulesOf = (project) =>
+  JSON.parse(readFileSync(allowFile(project), 'utf8')).rules;
+
+test('a typed management command is applied and stopped before its `!` block', () => {
   const project = tempProject();
-  // The command's `!` block ran first: it recorded the request, nothing else.
-  const bang = cli(
-    project,
-    ['allow', 'STRIPE_KEY', 'payments.zerohfake.test'],
-    {
-      CLAUDE_CODE_SESSION_ID: 'sess-a',
-    },
-  );
-  assert.match(bang.stdout, /^Nothing changed/mu);
-  assert.equal(allowFile(project), null);
-  const hook = runHook(
-    'user-prompt-submit',
-    {
-      session_id: 'sess-a',
-      prompt: '/zeroh-disclosure:allow STRIPE_KEY payments.zerohfake.test',
-    },
+  const allow = typeCommand(
+    '/zeroh-disclosure:allow STRIPE_KEY payments.zerohfake.test',
     { project },
   );
-  assert.equal(hook.json?.decision, 'block', hook.stderr);
-  assert.match(hook.json.reason, /^✓ Done by ZeroH Disclosure/u);
-  assert.ok(hook.json.reason.startsWith(`${DONE_LINE} allowed:`));
-  assert.match(
-    hook.json.reason,
-    /allowed: STRIPE_KEY → payments\.zerohfake\.test/u,
-  );
-  const rules = JSON.parse(readFileSync(allowFile(project), 'utf8')).rules;
-  assert.ok(rules.STRIPE_KEY.includes('payments.zerohfake.test'));
-  assert.deepEqual(pendingFiles(project), []);
-  // Typing it again without a fresh `!` request does nothing.
-  const again = runHook(
-    'user-prompt-submit',
-    {
-      session_id: 'sess-a',
-      prompt:
-        '/zeroh-disclosure:allow --remove STRIPE_KEY payments.zerohfake.test',
-    },
-    { project },
-  );
-  assert.equal(again.json?.decision, 'block');
-  assert.match(again.json.reason, /Nothing changed/u);
+  assert.equal(allow.prompt.code, 0, allow.prompt.stderr);
+  assert.notEqual(allow.prompt.json?.decision, 'block');
+  assert.equal(allow.command.json?.continue, false, allow.command.stderr);
   assert.ok(
-    JSON.parse(
-      readFileSync(allowFile(project), 'utf8'),
-    ).rules.STRIPE_KEY.includes('payments.zerohfake.test'),
+    allow.command.json.stopReason.startsWith(`${DONE_LINE} allowed:`),
+    allow.command.json.stopReason,
   );
+  assert.ok(rulesOf(project).STRIPE_KEY.includes('payments.zerohfake.test'));
+
+  const settings = typeCommand('/zeroh-disclosure:settings uncertain block', {
+    project,
+  }).command;
+  assert.match(settings.json?.stopReason ?? '', /Uncertain cases: block/u);
+  assert.match(
+    readFileSync(path.join(project.home, 'config.env'), 'utf8'),
+    /^ZEROH_UNCERTAIN=block$/mu,
+  );
+  const off = typeCommand('/zeroh-disclosure:proxy off', { project }).command;
+  assert.ok(off.json?.stopReason.startsWith(DONE_LINE), off.stdout);
+});
+
+test('a read-only command reaches the model', () => {
+  const project = tempProject();
+  for (const typed of [
+    '/zeroh-disclosure:proxy',
+    '/zeroh-disclosure:settings',
+    '/zeroh-disclosure:doctor',
+    '/zeroh-disclosure:uninstall --dry-run',
+  ]) {
+    const { prompt, command } = typeCommand(typed, { project });
+    assert.notEqual(prompt.json?.decision, 'block', typed);
+    assert.equal(command.stdout, '', typed);
+    assert.equal(command.code, 0, command.stderr);
+  }
+});
+
+test('a command the user did not type changes nothing', () => {
+  const project = tempProject();
+  const typed = '/zeroh-disclosure:allow STRIPE_KEY payments.zerohfake.test';
+  const cliWords = `node "${CLI}" allow STRIPE_KEY payments.zerohfake.test`;
+  const run = (command) => ({ tool_input: { command } });
+  for (const change of [
+    { invoked_by: 'claude' },
+    { invoked_by: 'other' },
+    { invoked_by: undefined },
+    { command_source: 'project' },
+    { command_name: 'other:allow' },
+    { command_name: 'allow' },
+    { command_name: 'zeroh-disclosure:settings' },
+    run(
+      `node "${path.join(project.dir, 'zeroh-disclosure.mjs')}" allow A b.test`,
+    ),
+    run(`${cliWords}; echo done`),
+    run(`${cliWords} && echo done`),
+    run(`${cliWords} > out.txt`),
+    run(`${cliWords} | cat`),
+    run(`${cliWords} $(cat host)`),
+    run(`${cliWords} "$HOST"`),
+    run(`env ${cliWords}`),
+    run(`A=1 ${cliWords}`),
+  ]) {
+    const { command } = typeCommand(typed, { project, change });
+    assert.equal(command.stdout, '', JSON.stringify(change));
+    assert.equal(allowFile(project), null, JSON.stringify(change));
+  }
+  // `-p`, the Agent SDK and surfaces not measured yet.
+  for (const entrypoint of ['sdk-cli', 'sdk-ts', 'claude-vscode', '']) {
+    const { command } = typeCommand(typed, {
+      project,
+      extraEnv: { CLAUDE_CODE_ENTRYPOINT: entrypoint },
+    });
+    assert.equal(command.stdout, '', entrypoint);
+    assert.equal(allowFile(project), null, entrypoint);
+  }
+  // The typed prompt alone, as on Claude Code before 2.1.332: nothing is
+  // applied, and the `!` block then says what to do.
+  const block = cli(project, [
+    'allow',
+    'STRIPE_KEY',
+    'payments.zerohfake.test',
+  ]);
+  assert.match(block.stdout, /^Nothing changed: /mu);
+  assert.match(block.stdout, /Claude Code 2\.1\.332 or later/u);
+  assert.match(block.stdout, /in your own terminal/u);
+  assert.equal(allowFile(project), null);
+});
+
+test('typed arguments reach the CLI whole: a shown token and quoted spaces', () => {
+  const event = (args) => ({
+    invoked_by: 'user',
+    command_source: 'plugin',
+    command_name: 'zeroh-disclosure:allow',
+    tool_name: 'Bash',
+    tool_input: { command: `node "${CLI}" allow ${args}` },
+  });
+  const env = { CLAUDE_CODE_ENTRYPOINT: 'cli' };
+  const shown = `[${'SECRET'}-${'a1b2c3'}]`;
+  assert.deepEqual(typedManagementArgv(event(`${shown} db.test`), env), [
+    'allow',
+    shown,
+    'db.test',
+  ]);
+  assert.deepEqual(
+    typedManagementArgv(event('"three plain words" db.test'), env),
+    ['allow', 'three plain words', 'db.test'],
+  );
+});
+
+test('text added to a typed command is still checked for secrets', () => {
+  const project = tempProject();
+  mkdirSync(path.dirname(project.settings), { recursive: true });
+  const extraEnv = {
+    ZEROH_UNCERTAIN: 'block',
+    ZEROH_PROXY: 'on',
+    ANTHROPIC_BASE_URL: 'http://127.0.0.1:9/z/dead',
+  };
+  for (const prompt of [
+    `/zeroh-disclosure:doctor --fix\nit broke after ${FAKE_STRIPE}`,
+    `/zeroh-disclosure:doctor --fix it broke after ${FAKE_STRIPE}`,
+    `/zeroh-disclosure:uninstall\nmy key was ${FAKE_STRIPE}`,
+    `/zeroh-disclosure:proxy off ${FAKE_STRIPE}`,
+    `/zeroh-disclosure:settings uncertain pass ${FAKE_STRIPE}`,
+  ]) {
+    const result = runHook(
+      'user-prompt-submit',
+      { session_id: 'extra', prompt },
+      { project, extraEnv },
+    );
+    assert.equal(result.json?.decision, 'block', prompt.split(/[\n ]/u)[0]);
+  }
+});
+
+test('a typed command that repairs or removes ZeroH passes a dead proxy', () => {
+  const project = tempProject();
+  mkdirSync(path.dirname(project.settings), { recursive: true });
+  const extraEnv = {
+    ZEROH_PROXY: 'on',
+    ANTHROPIC_BASE_URL: 'http://127.0.0.1:9/z/dead',
+  };
+  for (const prompt of [
+    '/zeroh-disclosure:proxy on',
+    '/zeroh-disclosure:doctor --fix',
+    '/zeroh-disclosure:uninstall',
+  ]) {
+    const result = runHook(
+      'user-prompt-submit',
+      { session_id: 'dead', prompt },
+      { project, extraEnv },
+    );
+    assert.equal(result.code, 0, `${prompt}: ${result.stderr}`);
+    assert.equal(result.stdout, '', prompt);
+  }
 });
 
 test('/zeroh-disclosure:allow without arguments lists without a model turn', () => {
@@ -909,62 +1001,30 @@ test('/zeroh-disclosure:allow without arguments lists without a model turn', () 
 test('typing /zeroh-disclosure:uninstall starts removal in one step', async () => {
   const project = tempProject();
   mkdirSync(path.join(project.home, 'vault'), { recursive: true });
-  const extra = {
+  const extraEnv = {
     HOME: path.join(project.dir, 'user-home'),
     ZEROH_CLAUDE_BIN: path.join(project.dir, 'no-claude'),
   };
-  // The command's `!` block: `uninstall --yes` recorded, nothing removed.
-  const bang = cli(project, ['uninstall', '--yes'], {
-    ...extra,
-    CLAUDE_CODE_SESSION_ID: 'sess-u',
-  });
-  assert.match(bang.stdout, /^Nothing changed/mu);
-  assert.ok(existsSync(path.join(project.home, 'vault')));
   // --dry-run only shows the plan and needs no authority.
-  const preview = cli(project, ['uninstall', '--yes', '--dry-run'], extra);
+  const preview = cli(project, ['uninstall', '--yes', '--dry-run'], extraEnv);
   assert.match(preview.stdout, /Nothing was removed yet/u);
   assert.match(preview.stdout, /marketplace auto-update added by ZeroH/u);
   assert.doesNotMatch(preview.stdout, /Nothing changed: /u);
-  const hook = runHook(
-    'user-prompt-submit',
-    { session_id: 'sess-u', prompt: '/zeroh-disclosure:uninstall' },
-    { project, extraEnv: extra },
-  );
-  assert.equal(hook.json?.decision, 'block', hook.stderr);
+  const { command } = typeCommand('/zeroh-disclosure:uninstall', {
+    project,
+    extraEnv,
+  });
   assert.ok(
-    hook.json.reason.startsWith(`${DONE_LINE} ZeroH Disclosure removal`),
+    command.json?.stopReason.startsWith(
+      `${DONE_LINE} ZeroH Disclosure removal`,
+    ),
+    command.stdout + command.stderr,
   );
-  assert.match(hook.json.reason, /removal is running in the background/u);
   for (let attempt = 0; attempt < 50; attempt += 1) {
     if (readdirSync(project.home).join(',') === 'uninstalled') break;
     await delay(100);
   }
   assert.deepEqual(readdirSync(project.home), ['uninstalled']);
-});
-
-test('a request the model recorded is not applied without the matching typed prompt', () => {
-  const project = tempProject();
-  cli(project, ['uncertain', 'block'], { CLAUDE_CODE_SESSION_ID: 'sess-b' });
-  // Another session's prompt, another command, or prose quoting it.
-  for (const [session, prompt] of [
-    ['sess-c', '/zeroh-disclosure:settings uncertain block'],
-    ['sess-b', '/zeroh-disclosure:settings uncertain pass'],
-    ['sess-b', 'set /zeroh-disclosure:settings uncertain block please'],
-  ]) {
-    runHook('user-prompt-submit', { session_id: session, prompt }, { project });
-    assert.equal(
-      existsSync(path.join(project.home, 'config.env')),
-      false,
-      prompt,
-    );
-  }
-  // Read-only slash commands pass through to the model as before.
-  const status = runHook(
-    'user-prompt-submit',
-    { session_id: 'sess-b', prompt: '/zeroh-disclosure:proxy' },
-    { project },
-  );
-  assert.notEqual(status.json?.decision, 'block');
 });
 
 test('the management slash commands keep their `!` block on the CLI or its scripts', () => {
@@ -1029,37 +1089,6 @@ test('launcher and quoting spellings of the CLI change nothing (Astra R3 repros)
   assert.ok(existsSync(path.join(project.home, 'vault')));
 });
 
-test("/zeroh-disclosure:settings uncertain block is applied on the user's typed prompt only", () => {
-  const project = tempProject();
-  const script = path.join(PLUGIN, 'commands', 'scripts', 'settings.js');
-  const bang = spawnSync(process.execPath, [script, 'uncertain', 'block'], {
-    cwd: project.dir,
-    encoding: 'utf8',
-    env: envOf(project, { CLAUDE_CODE_SESSION_ID: 'sess-u' }),
-  });
-  assert.match(bang.stdout, /^Nothing changed/mu);
-  const config = path.join(project.home, 'config.env');
-  assert.equal(existsSync(config), false);
-  const hook = runHook(
-    'user-prompt-submit',
-    {
-      session_id: 'sess-u',
-      prompt: '/zeroh-disclosure:settings uncertain block',
-    },
-    { project },
-  );
-  assert.equal(hook.json?.decision, 'block', hook.stderr);
-  assert.ok(hook.json.reason.startsWith(`${DONE_LINE} Uncertain cases: block`));
-  assert.match(hook.json.reason, /Uncertain cases: block/u);
-  assert.match(readFileSync(config, 'utf8'), /^ZEROH_UNCERTAIN=block$/mu);
-  const shown = spawnSync(process.execPath, [script], {
-    cwd: project.dir,
-    encoding: 'utf8',
-    env: envOf(project),
-  });
-  assert.match(shown.stdout, /^Uncertain cases: block/mu);
-});
-
 test('a failure in the management path never stops an ordinary prompt', () => {
   const project = tempProject();
   // An authz folder that cannot be read: a file where the folder should be.
@@ -1072,11 +1101,6 @@ test('a failure in the management path never stops an ordinary prompt', () => {
   );
   assert.equal(ordinary.code, 0, ordinary.stderr);
   assert.notEqual(ordinary.json?.decision, 'block');
-  const command = runHook(
-    'user-prompt-submit',
-    { session_id: 'sess-f', prompt: '/zeroh-disclosure:proxy off' },
-    { project },
-  );
-  assert.equal(command.json?.decision, 'block');
-  assert.match(command.json.reason, /^Nothing changed/u);
+  const { command } = typeCommand('/zeroh-disclosure:proxy off', { project });
+  assert.doesNotMatch(command.json?.stopReason ?? '', /✓ Done/u);
 });

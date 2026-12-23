@@ -555,7 +555,11 @@ async function startWorker() {
     // A watchdog may still be constructing or draining its answer. Leave
     // exit ownership with finish and the hard watchdog instead of racing it.
     if (failing || finished) return;
-    let needsHost = name === 'session-start' || name === 'user-prompt-submit';
+    let needsHost = [
+      'session-start',
+      'user-prompt-submit',
+      'pre-skill-shell-command',
+    ].includes(name);
     if (
       name === 'post-tool-use' &&
       event?.tool_name === 'Read' &&

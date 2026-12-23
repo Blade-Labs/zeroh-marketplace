@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // Tests run a state-changing CLI subcommand as the user would: with the
-// one-time ticket the UserPromptSubmit hook mints for the user's own typed
+// one-time ticket the PreSkillShellCommand hook mints for the user's own typed
 // slash command (packages/zeroh-disclosure-core/user-authority.js). A read-only subcommand gets nothing.
 import {
   managementAction,

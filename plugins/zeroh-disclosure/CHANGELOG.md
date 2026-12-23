@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.1.3
+
+Features: ~mgmt.user-authority ~guard.shell ~proxy.lifecycle ~detect.keys-gitleaks (see [docs/features.md](docs/features.md))
+
+- **Commands you type that change ZeroH's protection work again.** `/zeroh-disclosure:allow`, `proxy off`, `settings …`, `doctor --fix`, `unmask caps` and `uninstall` were refused with "ZeroH found no matching request", because Claude Code now runs a plugin's prompt hook before the command's own block. ZeroH now applies the command when Claude Code says you typed it. This needs Claude Code 2.1.332 or later in its interactive terminal; otherwise the message names the command to run in your own terminal.
+- **A prompt Claude schedules, a headless or Agent SDK session, and Claude's own shell cannot make these changes.** A shell command that would type a ZeroH command into a session for you (`tmux send-keys`, a nested Claude Code start) is refused.
+- **Writing or editing a local file is never judged as sending a secret.** An address inside the file (`user@demo.local`, a URL, `host:port`) no longer blocks Write or Edit. A script that holds a secret and an address you have not allowed can therefore be written; running it gives the existing notice.
+- **Searching for, printing, committing or filing the text of a ZeroH command works.** `grep`, `git commit`, `gh issue` and a branch named after `zeroh-disclosure allow` or `unmask` are no longer refused. A command line that also runs any other program (a build, a script, `tmux`) is still refused; run it as two commands.
+- **Long commands are checked again.** A command with a few thousand words or steps (about 8 KB) could take longer to check than the hook may run, and by default then ran with only a "not protected" notice. The check now remembers each path it has looked up and is several times faster. Very long commands (about 100 KB of short steps) can still run out of time.
+- **A stopped proxy no longer locks a session out.** After one failed restart, every later prompt in that session was refused until Claude Code was restarted, even with the proxy running again. Each prompt now tries again.
+- **Background proxies no longer pile up.** On a busy machine a proxy that answered slowly was taken for dead and another was started next to it. ZeroH now waits up to 3 seconds for it. A proxy that was replaced keeps masking for the sessions still using it and exits after 12 hours without a request, and stopping it no longer removes the new proxy's address from your Claude Code settings. Proxies left by 1.1.2 or earlier end when you restart the machine or stop them.
+- **The name of an environment variable after a secret key is no longer masked.** When the whole unquoted value is a reference such as `$DB_PASSWORD`, `$env:DB_PASSWORD` or `%DB_PASSWORD%`, the model now sees it as written, because it is a name and not the secret. A reference in quotes, one followed by other text, and one that does not look like a variable name (mixed case with digits) are still masked, and so is a literal password.
+- The new destination engine, opt-in strict mode and the destination dialog, announced for 1.1.3, move to 1.1.4. The cases listed under 1.1.2 are unchanged.
+
+### Still not checked in 1.1.3 (unchanged from 1.1.2; fixes now planned for 1.1.4)
+
+1.1.3 ships the same destination checks as 1.1.2. The new destination engine (task 44.9), opt-in strict mode and the destination dialog, announced for 1.1.3, now come in 1.1.4. Each case below is listed with its notice.
+
+ZeroH 1.1.3 keeps the destination checks from 1.1.2: 112 safe-command stops, 8 missed protections and 16 notice gaps. Fixes are planned for 1.1.4 (task 44.9).
+
+43-bash-FINDINGS3: Bash: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-bash-curl-default-config: Bash: curl reads its default configuration. Deferral reason: an existing missing default-configuration warning, with no new stop or command change; the replacement will inspect configuration effects. Notice: Curl can load a default configuration even without -K; ZeroH 1.1.0 does not inspect it or warn about its destinations. Review it yourself before sending a secret. Next release: 1.1.4, task 44.9.
+
+43-zsh-FINDINGS3: zsh: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-zsh-curl-default-config: zsh: curl reads its default configuration. Deferral reason: an existing missing default-configuration warning, with no new stop or command change; the replacement will inspect configuration effects. Notice: Curl can load a default configuration even without -K; ZeroH 1.1.0 does not inspect it or warn about its destinations. Review it yourself before sending a secret. Next release: 1.1.4, task 44.9.
+
+43-pwsh-FINDINGS3: PowerShell 7: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-pwsh-curl-default-config: PowerShell 7: curl reads its default configuration. Deferral reason: an existing missing default-configuration warning, with no new stop or command change; the replacement will inspect configuration effects. Notice: Curl can load a default configuration even without -K; ZeroH 1.1.0 does not inspect it or warn about its destinations. Review it yourself before sending a secret. Next release: 1.1.4, task 44.9.
+
+43-powershell-FINDINGS3: Windows PowerShell 5.1: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-powershell-curl-default-config: Windows PowerShell 5.1: curl reads its default configuration. Deferral reason: an existing missing default-configuration warning, with no new stop or command change; the replacement will inspect configuration effects. Notice: Curl can load a default configuration even without -K; ZeroH 1.1.0 does not inspect it or warn about its destinations. Review it yourself before sending a secret. Next release: 1.1.4, task 44.9.
+
+43-cmd-FINDINGS3: cmd: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-cmd-curl-default-config: cmd: curl reads its default configuration. Deferral reason: an existing missing default-configuration warning, with no new stop or command change; the replacement will inspect configuration effects. Notice: Curl can load a default configuration even without -K; ZeroH 1.1.0 does not inspect it or warn about its destinations. Review it yourself before sending a secret. Next release: 1.1.4, task 44.9.
+
+43-pwsh-reference-suffix: PowerShell 7: $STRIPE_KEY_SUFFIX is a different variable from $STRIPE_KEY. Deferral reason: an existing missed variable warning, with no new stop or command change; correct variable boundaries need the 1.1.4 parser. Notice: A secret loaded inside a PowerShell command through a suffixed variable may go unchecked without a warning. ZeroH 1.1.0 does not reliably track that variable; review its destination yourself. Next release: 1.1.4, task 44.9.
+
+43-pwsh-reference-boundary: PowerShell 7: ${STRIPE_KEY}_SUFFIX builds a value at run time. Deferral reason: an existing missed interpolation warning, with no new stop or command change; interpolation handling belongs in the 1.1.4 parser. Notice: A secret joined to other text inside a PowerShell command may go unchecked without a warning. ZeroH 1.1.0 does not reliably track the joined value; review its destination yourself. Next release: 1.1.4, task 44.9.
+
+43-powershell-reference-suffix: Windows PowerShell 5.1: $STRIPE_KEY_SUFFIX is a different variable from $STRIPE_KEY. Deferral reason: an existing missed variable warning, with no new stop or command change; correct variable boundaries need the 1.1.4 parser. Notice: A secret loaded inside a PowerShell command through a suffixed variable may go unchecked without a warning. ZeroH 1.1.0 does not reliably track that variable; review its destination yourself. Next release: 1.1.4, task 44.9.
+
+43-powershell-reference-boundary: Windows PowerShell 5.1: ${STRIPE_KEY}_SUFFIX builds a value at run time. Deferral reason: an existing missed interpolation warning, with no new stop or command change; interpolation handling belongs in the 1.1.4 parser. Notice: A secret joined to other text inside a PowerShell command may go unchecked without a warning. ZeroH 1.1.0 does not reliably track the joined value; review its destination yourself. Next release: 1.1.4, task 44.9.
+
+43-spike-03: Bash: curl -K reads a configuration file. Deferral reason: an existing missing configuration-file warning, with no new stop or command change; keep the shipped analyzer until the 1.1.4 replacement. Notice: Curl configuration files can change where data goes; ZeroH 1.1.0 does not inspect them or show a per-command warning. Review the file and its destinations yourself. Next release: 1.1.4, task 44.9.
+
+43-spike-33: Bash: a heredoc inside command substitution builds the curl payload. Deferral reason: an existing missing dynamic-value warning in a recorded analysis seed, with no new stop or command change; the 1.1.4 parser must track the construct. Notice: A value built by a heredoc inside command substitution may be sent without ZeroH checking it or showing a warning. Review that command and destination yourself. Next release: 1.1.4, task 44.9.
+
 ## 1.1.2
 
 Features: ~guard.shell (see [docs/features.md](docs/features.md))

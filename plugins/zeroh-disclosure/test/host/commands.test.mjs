@@ -240,13 +240,6 @@ test('settings applies presentation directly and passes user-only settings to th
     /Unknown setting "uninstall"/u,
   );
   assert.match(run('banner', 'compact').stdout, /compact/u);
-  const authz = path.join(p.home, 'run', 'authz');
-  assert.deepEqual(
-    existsSync(authz)
-      ? readdirSync(authz).filter((name) => name.startsWith('pending-'))
-      : [],
-    [],
-  );
   const presentationPrompt = runHook(
     'user-prompt-submit',
     {

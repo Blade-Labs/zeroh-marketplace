@@ -8,7 +8,10 @@
 // A rule with `group` masks only that capture group (the value after a key
 // name, the password inside a URL), so the surrounding text stays readable.
 
-import { isDocumentationPlaceholder } from './documentation-placeholder.js';
+import {
+  isDocumentationPlaceholder,
+  unquotedNameAt,
+} from './documentation-placeholder.js';
 import {
   findPersonalData,
   LIBPHONENUMBER_VERSION,
@@ -568,6 +571,7 @@ function keyNameRule(setx = false) {
         ? !quotedNotSecret(value, match[1], context)
         : !PLACEHOLDER.test(value) &&
           !TYPE_WORDS.has(value.toLowerCase()) &&
+          !unquotedNameAt(match.input, slot.start, slot.end, context) &&
           !codeInValueSlot(value, match[1], {
             code: context?.channel === 'code',
             words:
@@ -596,6 +600,10 @@ function connectionPasswordRule() {
       !PLACEHOLDER.test(v) &&
       !/^(?:password|passwd|pwd|pass)$/iu.test(v) &&
       !(slot.quoted && quotedNotSecret(v, 'password', context)) &&
+      !(
+        !slot.quoted &&
+        unquotedNameAt(_match.input, slot.start, slot.end, context)
+      ) &&
       !codeInValueSlot(v, 'password', {
         code: context?.channel === 'code',
         words: Boolean(slot.argument || context?.channel === 'code'),

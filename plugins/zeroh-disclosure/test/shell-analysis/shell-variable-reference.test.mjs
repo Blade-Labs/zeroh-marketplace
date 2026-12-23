@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// The stop decision for variable references (1.0.0 detector-exceptions
-// redesign). The detector masks `$STRIPE_KEY:` like any value: whether it is
-// expanded depends on the interpreter, which only the hook knows. Here, for
+// The stop decision for variable references. The shared detector leaves a
+// whole, unquoted environment-variable reference after a secret key alone
+// (it is a name); it still masks a quoted one, such as `"$STRIPE_KEY:"`, and a
+// mixed-case one like any value: whether it is expanded depends on the
+// interpreter, which only the hook knows. Here, for
 // a Bash or PowerShell command, a finding whose whole value is variable
 // references (packages/shell-analysis/shell-references.js, on the oracle-tested tokenizer) is
 // not a raw secret: it is an uncertain destination, since ZeroH cannot see
@@ -27,6 +29,10 @@ import { detectSensitiveData } from '../../packages/zeroh-disclosure-core/detect
 const D = '$';
 const URL = 'https://api.stripe.com/v1/charges';
 const PW = 'Tr0ub4' + 'dor-987x';
+// A mixed-case name the detector still flags, and the field it follows,
+// assembled from parts so the release secret scan does not see the pair.
+const MIXED_NAME = 'Tr0ub' + '4dor9';
+const FIELD = 'Pass' + 'word';
 const ALPHABET = 'abcdefghijklm' + 'nopqrstuvwxyz';
 const BLOCK = { ZEROH_UNCERTAIN: 'block' };
 
@@ -98,20 +104,34 @@ test('Windows re-test 6: a pure reference runs in pass mode, with a notice, not 
 
 test('a pure reference in a command with no destination runs as it is, in either mode', () => {
   const p = tempProject();
-  for (const [tool, command] of [
-    ['Bash', `echo "Server=db;Uid=u;Password=${D}{DB_PASS};" > conn.txt`],
-    ['Bash', `echo "Server=db;Uid=u;Password=${D}DB_PASS;" > conn.txt`],
+  // `detected`: whether the shared detector flags the reference. A whole,
+  // unquoted environment-variable name after `Password=` is a name, not a
+  // secret, so the hook has nothing to decide; a mixed-case name is still
+  // flagged, and the hook lets it run because it is only a reference.
+  for (const [tool, command, detected] of [
+    [
+      'Bash',
+      `echo "Server=db;Uid=u;Password=${D}{DB_PASS};" > conn.txt`,
+      false,
+    ],
+    ['Bash', `echo "Server=db;Uid=u;Password=${D}DB_PASS;" > conn.txt`, false],
     [
       'PowerShell',
       `Set-Content conn.txt "Server=db;Uid=u;Password=${D}env:DB_PASS;"`,
+      false,
+    ],
+    [
+      'Bash',
+      `echo "Server=db;Uid=u;${FIELD}=${D}${MIXED_NAME};" > conn.txt`,
+      true,
     ],
   ])
     for (const env of [{}, BLOCK]) {
-      // The detector masks the reference (so this is not trivially clean).
-      assert.ok(
+      assert.equal(
         detectSensitiveData(command, { profile: 'secrets' }).some(
           (f) => !f.generic,
         ),
+        detected,
         command,
       );
       const ledger = openTurn(p);

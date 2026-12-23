@@ -509,6 +509,44 @@ export function writeAllow(project, rules) {
 }
 
 // Run a hook the way Claude Code does: JSON on stdin, JSON (or nothing) on stdout.
+// A slash command as Claude Code 2.1.332 runs it when the user types it:
+// UserPromptSubmit, then PreSkillShellCommand with the `!` block of the shipped
+// command file. Returns both answers; `change` holds PreSkillShellCommand's
+// fields to override.
+export function typeCommand(typed, { project, extraEnv = {}, change = {} }) {
+  const [, name, args = ''] = /^\/zeroh-disclosure:(\S+)\s*(.*)$/su.exec(typed);
+  const block = /^!`(.+)`$/mu
+    .exec(readFileSync(path.join(PLUGIN, 'commands', `${name}.md`), 'utf8'))[1]
+    .replace('${CLAUDE_PLUGIN_ROOT}', () => PLUGIN.replace(/[\\/]$/u, ''))
+    .replace('$ARGUMENTS', () => args)
+    .trim();
+  const options = {
+    project,
+    extraEnv: { CLAUDE_CODE_ENTRYPOINT: 'cli', ...extraEnv },
+  };
+  const session = { session_id: extraEnv.CLAUDE_CODE_SESSION_ID ?? 'typed' };
+  const prompt = runHook(
+    'user-prompt-submit',
+    { ...session, prompt: typed },
+    options,
+  );
+  const command = runHook(
+    'pre-skill-shell-command',
+    {
+      ...session,
+      hook_event_name: 'PreSkillShellCommand',
+      invoked_by: 'user',
+      command_source: 'plugin',
+      command_name: `zeroh-disclosure:${name}`,
+      tool_name: 'Bash',
+      tool_input: { command: block },
+      ...change,
+    },
+    options,
+  );
+  return { prompt, command };
+}
+
 export function runHook(
   name,
   event,

@@ -60,7 +60,7 @@ export const MESSAGES = Object.freeze({
   optedOut:
     'ZeroH Disclosure: a session started with ZEROH_PROXY=off; its requests pass through without masking.',
   noRoute: `ZeroH Disclosure: a Claude Code session that ZeroH Disclosure does not run in (the plugin is disabled in that project or removed, or Claude Code started the session without plugins) still uses the local proxy through your Claude Code settings; its requests pass through without masking. Run ${PROXY_OFF()} to stop using the proxy.`,
-  down: "ZeroH's local proxy isn't running, so what you type can't be masked in this session. Restart Claude Code to continue without it; until then typed secrets are stopped, not sent.",
+  down: "ZeroH's local proxy isn't running, so what you type can't be masked in this session. Send your message again to retry; if it stays down, restart Claude Code. Until then typed secrets are stopped, not sent.",
 });
 
 class ProxyRequestError extends Error {

@@ -724,6 +724,26 @@ for (;;) {}
   }
 });
 
+test('a typed command cut off mid-change stops and says it may be half-done', async () => {
+  const p = tempProject();
+  const plugin = pluginWithBusyLoop(
+    'pre-skill-shell-command',
+    `import { markSideEffect } from '../lib/hook-io.js';
+markSideEffect('turning the local proxy off');
+for (;;) {}
+`,
+  );
+  const r = await run(
+    plugin,
+    'pre-skill-shell-command',
+    { command_name: 'x', tool_name: 'Bash', tool_input: { command: 'x' } },
+    p,
+  );
+  assert.equal(r.code, 0, hookChildDiagnostics(r));
+  assert.equal(r.json?.continue, false, hookChildDiagnostics(r));
+  assert.match(r.json?.stopReason, /half-done/u, hookChildDiagnostics(r));
+});
+
 test('block mode: a side effect in progress is reported as possibly half-done', async () => {
   const p = tempProject();
   const body = `import { markSideEffect } from '../lib/hook-io.js';

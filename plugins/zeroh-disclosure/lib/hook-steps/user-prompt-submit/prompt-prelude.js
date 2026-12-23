@@ -11,7 +11,6 @@ import {
 import {
   emit,
   markPromptCleared,
-  markSideEffect,
   projectDir,
   stopPrompt,
 } from '../../hook-io.js';
@@ -66,19 +65,18 @@ export async function handlePromptPrelude({ event, userPrompt }) {
       prompt: userPrompt,
       sessionId: event?.session_id,
       cwd: projectDir(event),
-      markSideEffect,
     });
   } catch {
-    if (isManagementPrompt(userPrompt)) {
-      managed = {
-        message:
-          'Nothing changed: ZeroH could not check this request. Type the command again; if it keeps happening, run /zeroh-disclosure:doctor.',
-      };
-    }
+    // The list is best effort: the command's own `!` block then answers.
   }
   if (managed) {
     // deny-inventory: management-request
     stopPrompt(managed.message);
+    return true;
+  }
+  // PreSkillShellCommand decides these; a dead proxy must not stop them here.
+  if (isManagementPrompt(userPrompt)) {
+    markPromptCleared();
     return true;
   }
   return isUninstalled();

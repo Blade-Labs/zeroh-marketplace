@@ -2,6 +2,7 @@
 
 import { SHELL_TOOLS, shellOf } from '../shell-tools.js';
 import { analyzeShell } from '../shell-scan.js';
+import { mentionsUserCommand } from './user-command-mentions.js';
 import { existsSync, lstatSync, realpathSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -40,13 +41,9 @@ export const PROJECT_CONFIG_BASENAMES = new Set([
   '.zeroh.env',
   '.zeroh.policy',
 ]);
-export const ALLOW_COMMAND_RE =
-  /zeroh-disclosure(?:\.mjs)?[^\r\n;&|]*\ballow\b/i;
 export const WINDOWS_HOME_RE =
   /(?:LOCALAPPDATA|AppData[\\/]+Local)[\W_]{0,6}ZeroH(?![\w-])/iu;
 export const ANTHROPIC_BASE_URL_RE = /ANTHROPIC_BASE_URL/i;
-export const UNMASK_COMMAND_RE =
-  /zeroh-disclosure(?:\.mjs)?[^\r\n;&|]*\b(?:unmask|statusline)\b/i;
 export const ELICITATION_HOOK_RE = /\bElicitation(?:Result)?\b/u;
 export const MODEL_EDIT_TOOLS = new Set(['Edit', 'Write', 'MultiEdit']);
 // Tools that run a shell command. Monitor runs its command like Bash (its
@@ -77,17 +74,42 @@ export function inside(candidate, directory, { platform, pathImpl }) {
   );
 }
 
-export function realpathWherePossible(absolute, pathImpl) {
-  if (existsSync(absolute)) return realpathSync(absolute);
-  const tail = [];
-  let cursor = absolute;
-  while (!existsSync(cursor)) {
-    const parent = pathImpl.dirname(cursor);
-    if (parent === cursor) return absolute;
-    tail.unshift(pathImpl.basename(cursor));
-    cursor = parent;
+// Path lookups already made. A check resolves every word of a command, and the
+// same few folders for each; without this a long command ran out of time and
+// passed unchecked. Off unless the process lives for one tool call.
+let lookups = null;
+
+export function rememberPathLookups() {
+  lookups = new Map();
+}
+
+function remembered(kind, a, b, find) {
+  if (!lookups) return find();
+  const key = JSON.stringify([kind, String(a), String(b)]);
+  let found = lookups.get(key);
+  if (found === undefined) {
+    found = find();
+    lookups.set(key, found);
   }
-  return pathImpl.join(realpathSync(cursor), ...tail);
+  return found;
+}
+
+const LONGEST_PATH = 32_768; // no system opens a longer one
+
+// `absolute` must be absolute: a relative path has no root to stop at.
+export function realpathWherePossible(absolute, pathImpl) {
+  return remembered('real', absolute, '', () => {
+    let cursor = absolute;
+    while (cursor.length > LONGEST_PATH || !existsSync(cursor)) {
+      const parent = pathImpl.dirname(cursor);
+      if (parent === cursor) return absolute;
+      cursor = parent;
+    }
+    const real = realpathSync(cursor);
+    return cursor === absolute
+      ? real
+      : pathImpl.join(real, absolute.slice(cursor.length));
+  });
 }
 
 // True for a regular file with one link, or nothing at all, at `file`
@@ -103,25 +125,29 @@ export function plainFileOrAbsent(file) {
 }
 
 export function resolvedPair(value, base, pathImpl) {
-  const lexical = pathImpl.resolve(base, String(value));
-  return { lexical, real: realpathWherePossible(lexical, pathImpl) };
+  return remembered('pair', base, value, () => {
+    const lexical = pathImpl.resolve(base, String(value));
+    return { lexical, real: realpathWherePossible(lexical, pathImpl) };
+  });
 }
 
 export function protectedLocations(root, { home, pathImpl }) {
-  const project = resolvedPair(pathImpl.join(root, '.zeroh'), root, pathImpl);
-  const userHome = resolvedPair(home, root, pathImpl);
-  // Receipts (D-15) live under the home, and the model may read them.
-  const receipts = resolvedPair(
-    pathImpl.join(
-      home,
-      'projects',
-      encodeProjectPath(root, pathImpl),
-      'sessions',
-    ),
-    root,
-    pathImpl,
-  );
-  return { project, home: userHome, receipts };
+  return remembered('locations', root, home, () => {
+    const project = resolvedPair(pathImpl.join(root, '.zeroh'), root, pathImpl);
+    const userHome = resolvedPair(home, root, pathImpl);
+    // Receipts (D-15) live under the home, and the model may read them.
+    const receipts = resolvedPair(
+      pathImpl.join(
+        home,
+        'projects',
+        encodeProjectPath(root, pathImpl),
+        'sessions',
+      ),
+      root,
+      pathImpl,
+    );
+    return { project, home: userHome, receipts };
+  });
 }
 
 export function isZeroHSettingsPath(
@@ -214,8 +240,7 @@ export function textReferencesZeroHSettings(
   // Join-Path $env:LOCALAPPDATA ZeroH, C:\Users\me\AppData\Local\ZeroH.
   if (WINDOWS_HOME_RE.test(value)) return true;
   if (SETTINGS_FILE_RE.test(value)) return true;
-  if (ALLOW_COMMAND_RE.test(value)) return true;
-  if (UNMASK_COMMAND_RE.test(value)) return true;
+  if (mentionsUserCommand(value, shell)) return true;
 
   for (const raw of value.split(/[\s'"=<>|;&(){}]+/)) {
     const word = raw.replace(/\\([ .])/g, '$1');

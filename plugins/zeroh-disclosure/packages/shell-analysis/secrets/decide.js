@@ -233,9 +233,8 @@ export function hostsIn(text, { values = [] } = {}) {
   return [...hosts];
 }
 
-// The part of a tool input that can name a destination. Paths of the file a
-// local tool reads or writes are not destinations.
-const PATH_FIELDS = new Set(['file_path', 'notebook_path', 'path']);
+// The part of a tool input that can name a destination. A local file tool
+// sends nothing anywhere, so a host written in a file is text (#1744).
 export function destinationText(toolName, input) {
   const local = [
     'Read',
@@ -246,9 +245,7 @@ export function destinationText(toolName, input) {
     'Grep',
     'Glob',
   ].includes(toolName);
-  return JSON.stringify(input, (key, value) =>
-    local && PATH_FIELDS.has(key) ? undefined : value,
-  );
+  return local ? '' : JSON.stringify(input);
 }
 
 function hostMatches(host, pattern) {

@@ -350,7 +350,9 @@ for (const injectedWindows of [false, true])
       { prompt: '  /zeroh-disclosure:uninstall', session_id: 'retry' },
       { project, extraEnv },
     );
-    assert.match(result.json?.reason ?? '', /no matching request/u);
+    // Passed on: PreSkillShellCommand decides it.
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(result.stdout, '');
     const dryRun = runHook(
       'user-prompt-submit',
       { prompt: '/zeroh-disclosure:uninstall --dry-run', session_id: 'retry' },

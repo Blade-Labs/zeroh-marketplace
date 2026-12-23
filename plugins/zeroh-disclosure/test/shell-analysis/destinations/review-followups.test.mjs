@@ -172,7 +172,15 @@ test(
   async () => {
     const fixture = freshEnvironment('invalid-run-id');
     const originalPath = process.env.PATH;
+    const originalNode = Object.getOwnPropertyDescriptor(
+      process.versions,
+      'node',
+    );
     try {
+      // Exercise run ID validation even when the workspace Node is outside the release matrix.
+      const node = process.versions.node.startsWith('22.') ? '22' : '26.1.0';
+      if (node !== '22' && process.versions.node !== node)
+        Object.defineProperty(process.versions, 'node', { value: node });
       // Give legacy collection Git but no shells, so a decimal accepted by its
       // old regex fails quickly at the shell probe instead of running oracles.
       const bin = path.join(fixture.root, 'git-only');
@@ -198,15 +206,14 @@ test(
             platform: { linux: 'ubuntu', darwin: 'macos', win32: 'windows' }[
               process.platform
             ],
-            node: process.versions.node.startsWith('22.')
-              ? '22'
-              : process.versions.node,
+            node,
             output: path.join(fixture.root, 'unused'),
             ciRunId,
           }),
           /run id/,
         );
     } finally {
+      Object.defineProperty(process.versions, 'node', originalNode);
       process.env.PATH = originalPath;
       fixture.cleanup();
     }
@@ -596,7 +603,7 @@ test('benchmark hooks run interleaved ABAB with twenty cold samples in each leg'
   );
 });
 
-test('the URL-only and guard-fix patches keep exactly the 1.0 baseline; 1.1.3 requires the new analyzer', () => {
+test('the 1.1.1 to 1.1.3 patches keep exactly the 1.0 baseline; 1.1.4 requires the new analyzer', () => {
   const fixtureEvidence = () => {
     const evidence = passingEvidence();
     // Release validation uses synthetic evidence; a public staged tree has no Git history.
@@ -606,7 +613,7 @@ test('the URL-only and guard-fix patches keep exactly the 1.0 baseline; 1.1.3 re
     for (const leg of evidence.differential.legs) leg.commitSha = sourceCommit;
     return evidence;
   };
-  for (const releaseVersion of ['1.1.0', '1.1.1', '1.1.2']) {
+  for (const releaseVersion of ['1.1.0', '1.1.1', '1.1.2', '1.1.3']) {
     const evidence = fixtureEvidence();
     evidence.releaseVersion = releaseVersion;
     assert.deepEqual(validateDestinationRelease(evidence), []);
@@ -622,39 +629,39 @@ test('the URL-only and guard-fix patches keep exactly the 1.0 baseline; 1.1.3 re
     );
   }
   const engine = fixtureEvidence();
-  engine.releaseVersion = '1.1.3';
+  engine.releaseVersion = '1.1.4';
   const errors = validateDestinationRelease(engine);
   assert.ok(errors.some((error) => error.includes('false stop outside')));
   assert.ok(errors.some((error) => error.includes('lacks passing evidence')));
 });
 
-test('every current destination target is backed by the dated V112 owner amendment', () => {
+test('every current destination target is backed by the dated V113 owner amendment', () => {
   const evidence = readDestinationEvidence(path.join(PLUGIN, DESTINATIONS));
   for (const current of evidence.deferrals) {
-    assert.equal(current.nextRelease, '1.1.3');
+    assert.equal(current.nextRelease, '1.1.4');
     const previous = evidence.previousDeferrals.find(
       (entry) => entry.id === current.id,
     );
-    const v112 = evidence.updates.find(
+    const v113 = evidence.updates.find(
       (update) =>
         update.id === current.id &&
         update.explicit === true &&
-        update.date === '2026-11-10' &&
-        update.rulingReference.startsWith('owner ruling 2026-11-09') &&
+        update.date === '2026-12-23' &&
+        update.rulingReference.startsWith('owner ruling 2026-12-22') &&
         update.beforeHash === evidenceHash(previous) &&
         update.afterHash === evidenceHash(current),
     );
-    assert.ok(v112, current.id);
-    // The V112 amendment supersedes, and keeps, the dated V111 owner amendment.
+    assert.ok(v113, current.id);
+    // The V113 amendment supersedes, and keeps, the dated V112 owner amendment.
     assert.ok(
       evidence.updates.some(
         (update) =>
           update.id === current.id &&
           update.explicit === true &&
-          update.date === '2026-10-09' &&
-          update.rulingReference.startsWith('owner ruling 2026-10-09') &&
+          update.date === '2026-11-10' &&
+          update.rulingReference.startsWith('owner ruling 2026-11-09') &&
           update.beforeHash === evidenceHash(previous) &&
-          update.afterHash === v112.supersedesAfterHash,
+          update.afterHash === v113.supersedesAfterHash,
       ),
       current.id,
     );

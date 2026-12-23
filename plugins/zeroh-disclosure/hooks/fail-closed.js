@@ -12,6 +12,7 @@ export const HOOKS = Object.freeze({
   'session-start': 'SessionStart',
   'user-prompt-submit': 'UserPromptSubmit',
   'pre-tool-use': 'PreToolUse',
+  'pre-skill-shell-command': 'PreSkillShellCommand',
   'post-tool-use': 'PostToolUse',
   'message-display': 'MessageDisplay',
   stop: 'Stop',
@@ -28,6 +29,7 @@ export const HOOK_TIMEOUTS = Object.freeze({
   'session-start': 15,
   'user-prompt-submit': 10,
   'pre-tool-use': 10,
+  'pre-skill-shell-command': 10,
   'post-tool-use': 15,
   'message-display': 5,
   stop: 30,
@@ -42,6 +44,8 @@ export const FAIL_CLOSED = Object.freeze({
     'no banner or setup this time; the other hooks still mask and deny on their own',
   'user-prompt-submit': 'the prompt is stopped and nothing is sent',
   'pre-tool-use': 'the tool call is denied',
+  'pre-skill-shell-command':
+    'the command runs without your authority, so it can change nothing',
   'post-tool-use': 'the tool output is withheld',
   'message-display': 'tokens stay tokens on screen',
   stop: 'no receipt is signed for this turn',
@@ -322,6 +326,16 @@ export function failClosedAnswer(name, raw, state, error) {
         },
       })}\n`,
     };
+  }
+  // A typed command cut off mid-change: say so, and stop the command, whose
+  // `!` block would otherwise answer "nothing changed".
+  if (name === 'pre-skill-shell-command') {
+    if (state.emitted) return { code: 0 };
+    if (halfDone)
+      return {
+        code: 0,
+        stdout: `${JSON.stringify({ continue: false, stopReason: `🛡${halfDone}` })}\n`,
+      };
   }
   // MessageDisplay answered, then ran out of time on its bookkeeping (the
   // vault's last-use save): exit 0, so Claude Code shows that answer, with

@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // Whether a secret finding in a shell command is only a variable reference
-// that the shell expands (1.0.0 detector-exceptions redesign).
+// that the shell expands.
 //
-// The detector does not judge references: whether `$KEY` is expanded
-// depends on which interpreter reads the text, so it masks `$KEY` like any
-// value (restorable). Only here, where a Bash or PowerShell command is about
+// The shared detector leaves a whole, unquoted environment-variable reference
+// after a secret key alone (it is a name, `isPlainVariableReference`). Other
+// references (quoted, as in `-u "$KEY:"`, or mixed case) it masks like any
+// value (restorable): whether they are expanded depends on which interpreter
+// reads the text. Only here, where a Bash or PowerShell command is about
 // to run, is the interpreter known. A finding whose whole value, as the
 // shell parses the command (packages/shell-analysis/shell-scan.js, oracle-tested against real
 // Bash), is plain parameter expansions joined only by `:` is not a raw

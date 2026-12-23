@@ -1,3 +1,5 @@
+import { unquotedNameAt } from './documentation-placeholder.js';
+
 // Compatibility policy from 4355efbfe. Unknown text keeps the legacy
 // endpoints and exemptions; the shared engine handles scanning and overlaps.
 const SECRET_NAME =
@@ -283,7 +285,9 @@ function quotedNotSecret(value, name = '') {
 // `Password=`): it reads a value starting with `$NAME`, `${` or `%` as code,
 // but in a value slot a value starting with a reference is a reference or a
 // literal with a reference in it (`${PGPASS:-hunter2x}`, `$X-hunter2x`,
-// `%X%hunter2x`), and a value either way.
+// `%X%hunter2x`), and a value either way. A whole unquoted reference to an
+// environment variable (`$PGPASS`, `${PGPASS}`, `%PGPASS%`) is a name, not a
+// value: the rules check unquotedNameAt on the matched span first.
 function codeInValueSlot(value, name, options) {
   if (/^(?:\$(?:\{|[A-Za-z_])|%[A-Za-z_]\w*%)/u.test(value)) return false;
   return looksLikeCodeValue(value, name, options);
@@ -343,9 +347,11 @@ export function legacyRules(catalog, overlayById, knownRules, gaps, nameType) {
       // A reference (`Pwd=%DB_PASS%;`, `Password=${X:-pw};`) is a value.
       // A plain word is a value here, in a sentence too (`password=<word>`):
       // masking it in place is restorable, while a missed password leaks.
-      validate: (v) => {
+      validate: (v, match) => {
         const core = v.includes('(') ? v : v.replace(/[,):]+$/u, '');
+        const end = match.index + match[0].length;
         return (
+          !unquotedNameAt(match.input, end - v.length, end) &&
           !PLACEHOLDER.test(core) &&
           !/^(?:password|passwd|pwd|pass)$/iu.test(core) &&
           !codeInValueSlot(core, 'password', { words: false })
@@ -376,7 +382,13 @@ export function legacyRules(catalog, overlayById, knownRules, gaps, nameType) {
         !/^https?:\/\/[^@]*$/.test(value) &&
         (match[4] === undefined
           ? !quotedNotSecret(value, match[1]) && !ternaryBranch(match)
-          : !PLACEHOLDER.test(value) && !codeInValueSlot(value, match[1])),
+          : !unquotedNameAt(
+              match.input,
+              match.index + match[0].length - value.length,
+              match.index + match[0].length,
+            ) &&
+            !PLACEHOLDER.test(value) &&
+            !codeInValueSlot(value, match[1])),
       typeOf: (match) => nameType(match[1]),
       genericShape: true,
       retryInside: true,

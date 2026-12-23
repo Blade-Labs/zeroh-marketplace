@@ -560,6 +560,12 @@ export function hookStandsDown(name, event, env = process.env) {
     return false;
   }
   if (
+    name === 'pre-skill-shell-command' &&
+    event?.command_name === 'zeroh-disclosure:uninstall'
+  ) {
+    return false;
+  }
+  if (
     state === 'committed' &&
     name === 'session-start' &&
     (event?.source ?? 'startup') === 'startup'

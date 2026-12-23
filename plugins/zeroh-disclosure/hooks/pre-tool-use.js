@@ -42,6 +42,7 @@ import {
   mcpServerOf,
   networkHostsIn,
 } from '../packages/shell-analysis/secrets.js';
+import { rememberPathLookups } from '../packages/shell-analysis/settings-guard.js';
 import { recordDestinationCheck } from '../packages/zeroh-disclosure-core/report.js';
 import { emit, projectDir, readStdinJson } from '../lib/hook-io.js';
 import {
@@ -65,6 +66,7 @@ const SAVE_LABEL = 'ZeroH Disclosure (PreToolUse)';
 
 // Fail closed (hooks/run.js): any unexpected error denies the call instead of
 // letting the tool run unguarded.
+rememberPathLookups(); // this process checks one tool call
 const event = await readStdinJson();
 const toolName = event?.tool_name;
 const toolInput = event?.tool_input;

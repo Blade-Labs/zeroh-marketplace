@@ -313,7 +313,7 @@ function proxyLine(proxy, uncertain) {
     'turned-off': `⚠ proxy off (you turned it off): what you type isn't masked; ${typed}. \`/zeroh-disclosure:proxy on\` turns it back on`,
     provider: `⚠ Bedrock, Vertex or Foundry: the proxy is not used, so what you type isn't masked; ${typed}`,
     // A session pointing at a proxy that is gone can't send at all (D-10).
-    down: "⚠ the local proxy isn't running: restart Claude Code; until then typed secrets are stopped, not sent",
+    down: "⚠ the local proxy isn't running: your next message retries, else restart Claude Code; until then typed secrets are stopped, not sent",
   }[proxy];
 }
 
